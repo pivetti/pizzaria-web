@@ -1,0 +1,16 @@
+export type OrderStepId = "fulfillment" | "menu" | "customer" | "delivery" | "payment" | "confirmation";
+export type FulfillmentType = "DELIVERY" | "PICKUP";
+export type PaymentMethod = "PIX" | "CASH" | "CARD_ON_DELIVERY";
+export type ProductType = "PIZZA" | "ESFIHA" | "DRINK" | "COMBO" | "OTHER";
+export type Variant = { id: string; name: string; price: number };
+export type Option = { id: string; name: string; price: number };
+export type OptionGroup = { id: string; name: string; options: Option[] };
+export type MenuProduct = { id: string; categoryId: string; name: string; description: string; imageUrl?: string; productType: ProductType; variants: Variant[]; optionGroups: OptionGroup[]; available: boolean };
+export type CartItem = { id: string; productId: string; productName: string; variantId: string; variantName: string; quantity: number; flavors: string[]; options: string[]; removedIngredients: string[]; notes: string; unitPrice: number; totalPrice: number };
+export type Customer = { name: string; phone: string; email: string };
+export type DeliveryAddress = { cep: string; street: string; number: string; complement: string; neighborhood: string; city: string; state: string; reference: string };
+export type PickupDetails = { desiredTime: string };
+export type Payment = { method: PaymentMethod | ""; needsChange: boolean; cashAmount: string };
+export type OrderDraft = { activeStep: OrderStepId; fulfillmentType: FulfillmentType | null; cartItems: CartItem[]; customer: Customer; deliveryAddress: DeliveryAddress; pickupDetails: PickupDetails; payment: Payment };
+export type OrderTotals = { subtotal: number; deliveryFee: number; discount: number; total: number; itemCount: number };
+export type ConfirmedOrder = OrderDraft & OrderTotals & { orderNumber: string; createdAt: string };

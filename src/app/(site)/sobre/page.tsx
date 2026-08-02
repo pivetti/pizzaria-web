@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { InnerPage } from "@/components/layout/inner-page";
+export const metadata: Metadata = { title: "Sobre" };
+export default function AboutPage() { return <InnerPage eyebrow="Nossa história" title="Sobre a Chefia" intro="Esta página está preparada para receber a história real da Chefia Pizzaria, sua essência e as pessoas por trás de cada receita."><div className="grid gap-8 lg:grid-cols-2"><div className="placeholder-grid min-h-80 rounded-[var(--radius)] p-8 text-white/55">Fotografia da equipe ou cozinha em breve.</div><div><h2 className="font-serif text-3xl font-bold">Uma história que ainda vamos contar</h2><p className="mt-5 leading-8 text-muted">Para preservar a autenticidade da marca, não incluímos datas, nomes ou conquistas sem confirmação. Este conteúdo será atualizado com as informações oficiais da pizzaria.</p></div></div></InnerPage>; }

@@ -1,0 +1,3 @@
+import { Container } from "@/components/ui/container";
+import { Button } from "@/components/ui/button";
+export function DeliverySection() { return <section className="bg-dark py-20 text-white"><Container className="grid items-center gap-10 lg:grid-cols-[1fr_auto]"><div><p className="eyebrow !text-primary">Delivery Chefia</p><h2 className="section-title mt-3 max-w-3xl">Seu pedido, do seu jeito.</h2><p className="mt-5 max-w-2xl text-lg leading-8 text-white/65">Escolha seus sabores favoritos e monte seu pedido em poucos passos.</p></div><Button href="/pedido">Fazer pedido</Button></Container></section>; }
