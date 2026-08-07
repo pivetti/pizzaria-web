@@ -26,7 +26,7 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
       metrics={[
         { label: "Reservas de hoje", value: formatNumber(today.length) },
         { label: "Aguardando confirmação", value: formatNumber(scopedReservations.filter((reservation) => reservation.status === "PENDING").length), tone: "warning" },
-        { label: "Ativas", value: formatNumber(active.length), tone: "success" },
+        { label: "Ativas", value: formatNumber(active.length), tone: "primary" },
         { label: "Pessoas previstas hoje", value: formatNumber(today.reduce((total, reservation) => total + reservation.partySize, 0)) },
       ]}
     >

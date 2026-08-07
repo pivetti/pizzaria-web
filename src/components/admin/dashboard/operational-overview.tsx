@@ -28,16 +28,16 @@ const toneStyles: Record<
   OperationalTone,
   { surface: string; dot: string }
 > = {
-  neutral: { surface: "border-neutral-200 bg-white", dot: "bg-neutral-500" },
-  info: { surface: "border-blue-200 bg-blue-50/50", dot: "bg-blue-600" },
+  neutral: { surface: "border-admin-border bg-admin-surface", dot: "bg-admin-muted" },
+  info: { surface: "border-info/30 bg-info/10", dot: "bg-info" },
   warning: {
-    surface: "border-amber-200 bg-amber-50/60",
-    dot: "bg-amber-600",
+    surface: "border-warning/30 bg-warning/10",
+    dot: "bg-warning",
   },
-  critical: { surface: "border-red-200 bg-red-50/60", dot: "bg-red-600" },
+  critical: { surface: "border-danger/30 bg-danger/10", dot: "bg-danger" },
   success: {
-    surface: "border-emerald-200 bg-emerald-50/50",
-    dot: "bg-emerald-600",
+    surface: "border-success/30 bg-success/10",
+    dot: "bg-success",
   },
 };
 
@@ -47,7 +47,7 @@ function OperationalCardContent({ item }: { item: OperationalOverviewItem }) {
   return (
     <>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-sm font-semibold leading-5 text-neutral-800">
+        <p className="text-sm font-semibold leading-5 text-admin-text">
           {item.label}
         </p>
         <span
@@ -55,14 +55,14 @@ function OperationalCardContent({ item }: { item: OperationalOverviewItem }) {
           aria-hidden="true"
         />
       </div>
-      <p className="mt-3 text-3xl font-bold tabular-nums tracking-tight text-neutral-950">
+      <p className="mt-3 text-3xl font-bold tabular-nums tracking-tight text-admin-text">
         {new Intl.NumberFormat("pt-BR").format(item.count)}
       </p>
-      <p className="mt-2 text-xs font-medium text-neutral-600">
+      <p className="mt-2 text-xs font-medium text-admin-muted">
         {item.statusText}
       </p>
       {item.description ? (
-        <p className="mt-1 text-xs leading-5 text-neutral-500">
+        <p className="mt-1 text-xs leading-5 text-admin-muted">
           {item.description}
         </p>
       ) : null}
@@ -82,11 +82,11 @@ export function OperationalOverview({
         <div>
           <h2
             id="operational-overview-heading"
-            className="text-lg font-bold text-neutral-950"
+            className="text-lg font-bold text-admin-text"
           >
             {title}
           </h2>
-          <p className="mt-1 text-sm leading-6 text-neutral-600">{description}</p>
+          <p className="mt-1 text-sm leading-6 text-admin-muted">{description}</p>
         </div>
       </div>
 
@@ -102,7 +102,7 @@ export function OperationalOverview({
                 {item.href ? (
                   <Link
                     href={item.href}
-                    className={`${classes} hover:border-neutral-400`}
+                    className={`${classes} hover:border-primary/60`}
                     aria-label={accessibleLabel}
                   >
                     <OperationalCardContent item={item} />
@@ -117,7 +117,7 @@ export function OperationalOverview({
           })}
         </ul>
       ) : (
-        <p className="mt-4 rounded-2xl border border-dashed border-neutral-300 bg-white p-6 text-center text-sm text-neutral-600">
+        <p className="mt-4 rounded-2xl border border-dashed border-admin-border bg-admin-surface p-6 text-center text-sm text-admin-muted">
           {emptyMessage}
         </p>
       )}

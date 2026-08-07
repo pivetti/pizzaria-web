@@ -74,17 +74,17 @@ export function AvailabilityView({ products, units, initialUnitId }: { readonly 
       actions={<Button disabled={!dirtyKeys.length} onClick={applyLocalChanges} variant="primary">Validar {dirtyKeys.length || ""} alterações</Button>}
       metrics={[
         { label: "Produtos", value: String(products.length), detail: currentUnit?.name ?? "Sem unidade" },
-        { label: "Disponíveis", value: String(availableCount), tone: "success" },
+        { label: "Disponíveis", value: String(availableCount), tone: "primary" },
         { label: "Indisponíveis", value: String(statesForUnit.length - availableCount), tone: statesForUnit.length - availableCount ? "warning" : "success" },
         { label: "Retornos programados", value: String(scheduledCount) },
       ]}
     >
       <DemoDataNotice>As mudanças abaixo são operacionais apenas nesta visualização. A integração futura deverá validar disponibilidade no servidor antes de aceitar o pedido.</DemoDataNotice>
-      {notice && <div className="rounded-lg border border-[#b9dec9] bg-[#edf8f1] px-4 py-3 text-sm text-[#1f6844]" role="status">{notice}</div>}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#dedbd3] bg-white p-4 lg:flex-row lg:items-end">
-        <label className="grid gap-1 text-sm font-semibold text-[#343434]"><span>Unidade</span><select className="min-h-11 rounded-lg border border-[#cbc8c0] bg-white px-3 font-normal" onChange={(event) => { setUnitId(event.target.value); setDirtyKeys([]); setNotice(""); }} value={unitId}>{units.map((unit) => <option key={unit.id} value={unit.id}>{unit.name}</option>)}</select></label>
-        <label className="grid flex-1 gap-1 text-sm font-semibold text-[#343434]"><span>Buscar produto</span><input className="min-h-11 rounded-lg border border-[#cbc8c0] px-3 font-normal outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25" onChange={(event) => setQuery(event.target.value)} placeholder="Nome, slug ou SKU" type="search" value={query} /></label>
-        <label className="grid gap-1 text-sm font-semibold text-[#343434]"><span>Status</span><select className="min-h-11 rounded-lg border border-[#cbc8c0] bg-white px-3 font-normal" onChange={(event) => setFilter(event.target.value as AvailabilityFilter)} value={filter}><option value="all">Todos</option><option value="available">Disponíveis</option><option value="unavailable">Indisponíveis</option><option value="scheduled">Retorno programado</option></select></label>
+      {notice && <div className="rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success" role="status">{notice}</div>}
+      <div className="flex flex-col gap-3 rounded-xl border border-admin-border bg-admin-surface p-4 lg:flex-row lg:items-end">
+        <label className="grid gap-1 text-sm font-semibold text-admin-text"><span>Unidade</span><select className="min-h-11 rounded-lg border border-admin-border bg-admin-surface px-3 font-normal" onChange={(event) => { setUnitId(event.target.value); setDirtyKeys([]); setNotice(""); }} value={unitId}>{units.map((unit) => <option key={unit.id} value={unit.id}>{unit.name}</option>)}</select></label>
+        <label className="grid flex-1 gap-1 text-sm font-semibold text-admin-text"><span>Buscar produto</span><input className="min-h-11 rounded-lg border border-admin-border px-3 font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/25" onChange={(event) => setQuery(event.target.value)} placeholder="Nome, slug ou SKU" type="search" value={query} /></label>
+        <label className="grid gap-1 text-sm font-semibold text-admin-text"><span>Status</span><select className="min-h-11 rounded-lg border border-admin-border bg-admin-surface px-3 font-normal" onChange={(event) => setFilter(event.target.value as AvailabilityFilter)} value={filter}><option value="all">Todos</option><option value="available">Disponíveis</option><option value="unavailable">Indisponíveis</option><option value="scheduled">Retorno programado</option></select></label>
         <div className="flex flex-wrap gap-2"><Button onClick={() => setAll(true)} size="sm">Liberar todos</Button><Button onClick={() => setAll(false)} size="sm">Pausar todos</Button></div>
       </div>
 
@@ -94,17 +94,17 @@ export function AvailabilityView({ products, units, initialUnitId }: { readonly 
           const state = availability[key];
           if (!state) return null;
           return (
-            <article className={`rounded-xl border bg-white p-4 ${dirtyKeys.includes(key) ? "border-[#e1a331] ring-2 ring-[#f5a000]/15" : "border-[#dedbd3]"}`} key={product.id}>
+            <article className={`rounded-xl border bg-admin-surface p-4 ${dirtyKeys.includes(key) ? "border-warning/30 ring-2 ring-warning/15" : "border-admin-border"}`} key={product.id}>
               <div className="grid gap-4 lg:grid-cols-[minmax(13rem,1fr)_auto_minmax(12rem,.7fr)_minmax(12rem,.8fr)] lg:items-end">
-                <div className="self-center"><div className="flex flex-wrap items-center gap-2"><h2 className="font-semibold text-[#242424]">{product.name}</h2>{dirtyKeys.includes(key) && <StatusBadge tone="primary">Alterado</StatusBadge>}</div><p className="mt-1 text-xs text-[#667085]">{getStatusLabel(PRODUCT_TYPE_LABELS, product.type)} · {product.variants.map((variant) => variant.sku).join(", ")}</p></div>
-                <button aria-pressed={state.available} className={`min-h-11 min-w-32 rounded-lg border px-4 text-sm font-semibold ${state.available ? "border-[#9fcbb2] bg-[#edf8f1] text-[#1f6844]" : "border-[#efc2bd] bg-[#fff1f0] text-[#9f2118]"}`} onClick={() => update(product.id, { available: !state.available })} type="button">{state.available ? "Disponível" : "Indisponível"}</button>
-                <label className="grid gap-1 text-xs font-semibold text-[#667085]"><span>Retorno programado</span><input className="min-h-11 rounded-lg border border-[#cbc8c0] bg-white px-3 text-sm font-normal text-[#343434] disabled:bg-[#f1efe9]" disabled={state.available} onChange={(event) => update(product.id, { unavailableUntil: event.target.value })} type="datetime-local" value={state.unavailableUntil} /></label>
-                <label className="grid gap-1 text-xs font-semibold text-[#667085]"><span>Motivo</span><input className="min-h-11 rounded-lg border border-[#cbc8c0] bg-white px-3 text-sm font-normal text-[#343434] disabled:bg-[#f1efe9]" disabled={state.available} onChange={(event) => update(product.id, { reason: event.target.value })} placeholder="Ex.: falta de ingrediente" value={state.reason} /></label>
+                <div className="self-center"><div className="flex flex-wrap items-center gap-2"><h2 className="font-semibold text-admin-text">{product.name}</h2>{dirtyKeys.includes(key) && <StatusBadge tone="primary">Alterado</StatusBadge>}</div><p className="mt-1 text-xs text-admin-muted">{getStatusLabel(PRODUCT_TYPE_LABELS, product.type)} · {product.variants.map((variant) => variant.sku).join(", ")}</p></div>
+                <button aria-pressed={state.available} className={`min-h-11 min-w-32 rounded-lg border px-4 text-sm font-semibold ${state.available ? "border-primary/30 bg-primary/10 text-primary" : "border-danger/30 bg-danger/10 text-danger"}`} onClick={() => update(product.id, { available: !state.available })} type="button">{state.available ? "Disponível" : "Indisponível"}</button>
+                <label className="grid gap-1 text-xs font-semibold text-admin-muted"><span>Retorno programado</span><input className="min-h-11 rounded-lg border border-admin-border bg-admin-surface px-3 text-sm font-normal text-admin-text disabled:bg-admin-surface-muted" disabled={state.available} onChange={(event) => update(product.id, { unavailableUntil: event.target.value })} type="datetime-local" value={state.unavailableUntil} /></label>
+                <label className="grid gap-1 text-xs font-semibold text-admin-muted"><span>Motivo</span><input className="min-h-11 rounded-lg border border-admin-border bg-admin-surface px-3 text-sm font-normal text-admin-text disabled:bg-admin-surface-muted" disabled={state.available} onChange={(event) => update(product.id, { reason: event.target.value })} placeholder="Ex.: falta de ingrediente" value={state.reason} /></label>
               </div>
             </article>
           );
         })}
-        {!visibleProducts.length && <div className="rounded-xl border border-[#dedbd3] bg-white p-12 text-center"><h2 className="font-semibold">Nenhum produto encontrado</h2><p className="mt-1 text-sm text-[#667085]">Ajuste a busca ou o filtro de disponibilidade.</p></div>}
+        {!visibleProducts.length && <div className="rounded-xl border border-admin-border bg-admin-surface p-12 text-center"><h2 className="font-semibold">Nenhum produto encontrado</h2><p className="mt-1 text-sm text-admin-muted">Ajuste a busca ou o filtro de disponibilidade.</p></div>}
       </section>
     </AdminPage>
   );

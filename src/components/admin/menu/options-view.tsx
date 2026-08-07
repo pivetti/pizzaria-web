@@ -113,31 +113,31 @@ export function OptionsView({ initialGroups, units }: { readonly initialGroups: 
       actions={<Button onClick={openGroup} variant="primary">Novo grupo</Button>}
       metrics={[
         { label: "Grupos", value: String(groups.length) },
-        { label: "Grupos ativos", value: String(groups.filter((group) => group.active).length), tone: "success" },
+        { label: "Grupos ativos", value: String(groups.filter((group) => group.active).length), tone: "primary" },
         { label: "Opções", value: String(optionCount) },
         { label: "Opções inativas", value: String(groups.reduce((total, group) => total + group.options.filter((option) => !option.active).length, 0)), tone: "warning" },
       ]}
     >
       <DemoDataNotice />
-      {notice && <div className="rounded-lg border border-[#b9dec9] bg-[#edf8f1] px-4 py-3 text-sm text-[#1f6844]" role="status">{notice}</div>}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#dedbd3] bg-white p-4 sm:flex-row">
-        <label className="flex-1"><span className="sr-only">Buscar grupos e opções</span><input className="min-h-11 w-full rounded-lg border border-[#cbc8c0] px-3 text-sm outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25" onChange={(event) => setQuery(event.target.value)} placeholder="Buscar grupo ou opção" type="search" value={query} /></label>
-        <label><span className="sr-only">Filtrar por tipo de grupo</span><select className="min-h-11 rounded-lg border border-[#cbc8c0] bg-white px-3 text-sm" onChange={(event) => setType(event.target.value as OptionGroupType | "all")} value={type}><option value="all">Todos os tipos</option>{Object.entries(groupTypeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+      {notice && <div className="rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success" role="status">{notice}</div>}
+      <div className="flex flex-col gap-3 rounded-xl border border-admin-border bg-admin-surface p-4 sm:flex-row">
+        <label className="flex-1"><span className="sr-only">Buscar grupos e opções</span><input className="min-h-11 w-full rounded-lg border border-admin-border px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/25" onChange={(event) => setQuery(event.target.value)} placeholder="Buscar grupo ou opção" type="search" value={query} /></label>
+        <label><span className="sr-only">Filtrar por tipo de grupo</span><select className="min-h-11 rounded-lg border border-admin-border bg-admin-surface px-3 text-sm" onChange={(event) => setType(event.target.value as OptionGroupType | "all")} value={type}><option value="all">Todos os tipos</option>{Object.entries(groupTypeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       </div>
 
       {visibleGroups.length ? <div className="grid gap-4 xl:grid-cols-2">
         {visibleGroups.map((group) => (
-          <section className="overflow-hidden rounded-xl border border-[#dedbd3] bg-white" key={group.id}>
-            <header className="flex flex-col gap-3 border-b border-[#e5e2da] p-4 sm:flex-row sm:items-start sm:justify-between">
-              <div><div className="flex flex-wrap items-center gap-2"><h2 className="font-semibold text-[#242424]">{group.name}</h2><StatusBadge tone={group.active ? "success" : "neutral"}>{group.active ? "Ativo" : "Inativo"}</StatusBadge></div><p className="mt-1 text-xs text-[#667085]">{groupTypeLabels[group.type]} · mínimo {group.minimumSelections} · máximo {group.maximumSelections} · {group.required ? "obrigatório" : "opcional"}</p></div>
+          <section className="overflow-hidden rounded-xl border border-admin-border bg-admin-surface" key={group.id}>
+            <header className="flex flex-col gap-3 border-b border-admin-border p-4 sm:flex-row sm:items-start sm:justify-between">
+              <div><div className="flex flex-wrap items-center gap-2"><h2 className="font-semibold text-admin-text">{group.name}</h2><StatusBadge tone={group.active ? "primary" : "neutral"}>{group.active ? "Ativo" : "Inativo"}</StatusBadge></div><p className="mt-1 text-xs text-admin-muted">{groupTypeLabels[group.type]} · mínimo {group.minimumSelections} · máximo {group.maximumSelections} · {group.required ? "obrigatório" : "opcional"}</p></div>
               <div className="flex flex-wrap gap-2"><Button onClick={() => openOption(group.id)} size="sm">Adicionar opção</Button><Button onClick={() => toggleGroup(group)} size="sm" variant="ghost">{group.active ? "Desativar" : "Ativar"}</Button></div>
             </header>
-            {group.options.length ? <ul className="divide-y divide-[#ebe8e1]">
-              {group.options.map((option) => <li className="flex min-h-14 items-center gap-3 px-4 py-3" key={option.id}><span className="min-w-0 flex-1"><strong className="block truncate text-sm text-[#343434]">{option.name}</strong><small className="text-[#667085]">{option.priceAdjustment ? `+ ${formatCurrency(option.priceAdjustment)}` : "Sem acréscimo"}</small></span><StatusBadge tone={option.active ? "success" : "neutral"}>{option.active ? "Ativa" : "Inativa"}</StatusBadge><Button ariaLabel={`${option.active ? "Desativar" : "Ativar"} ${option.name}`} onClick={() => toggleOption(group.id, option)} size="sm" variant="ghost">{option.active ? "Desativar" : "Ativar"}</Button></li>)}
-            </ul> : <p className="p-5 text-center text-sm text-[#667085]">Nenhuma opção cadastrada neste grupo.</p>}
+            {group.options.length ? <ul className="divide-y divide-admin-border">
+              {group.options.map((option) => <li className="flex min-h-14 items-center gap-3 px-4 py-3" key={option.id}><span className="min-w-0 flex-1"><strong className="block truncate text-sm text-admin-text">{option.name}</strong><small className="text-admin-muted">{option.priceAdjustment ? `+ ${formatCurrency(option.priceAdjustment)}` : "Sem acréscimo"}</small></span><StatusBadge tone={option.active ? "primary" : "neutral"}>{option.active ? "Ativa" : "Inativa"}</StatusBadge><Button ariaLabel={`${option.active ? "Desativar" : "Ativar"} ${option.name}`} onClick={() => toggleOption(group.id, option)} size="sm" variant="ghost">{option.active ? "Desativar" : "Ativar"}</Button></li>)}
+            </ul> : <p className="p-5 text-center text-sm text-admin-muted">Nenhuma opção cadastrada neste grupo.</p>}
           </section>
         ))}
-      </div> : <div className="rounded-xl border border-[#dedbd3] bg-white p-12 text-center"><h2 className="font-semibold">Nenhum grupo encontrado</h2><p className="mt-1 text-sm text-[#667085]">Ajuste a busca ou o filtro.</p></div>}
+      </div> : <div className="rounded-xl border border-admin-border bg-admin-surface p-12 text-center"><h2 className="font-semibold">Nenhum grupo encontrado</h2><p className="mt-1 text-sm text-admin-muted">Ajuste a busca ou o filtro.</p></div>}
 
       <Modal
         footer={<><Button onClick={() => setEditor(null)}>Cancelar</Button><Button onClick={saveEditor} variant="primary">Validar inclusão</Button></>}
@@ -147,7 +147,7 @@ export function OptionsView({ initialGroups, units }: { readonly initialGroups: 
         title={editor?.kind === "group" ? "Novo grupo de opções" : "Nova opção"}
       >
         <div className="space-y-4">
-          {error && <p className="rounded-lg border border-[#efc2bd] bg-[#fff1f0] p-3 text-sm text-[#9f2118]" role="alert">{error}</p>}
+          {error && <p className="rounded-lg border border-danger/30 bg-danger/10 p-3 text-sm text-danger" role="alert">{error}</p>}
           {editor?.kind === "group" ? <>
             <AdminInput label="Nome do grupo" onChange={(event) => setGroupDraft((current) => ({ ...current, name: event.target.value }))} required value={groupDraft.name} />
             <AdminSelect label="Tipo" onChange={(event) => setGroupDraft((current) => ({ ...current, type: event.target.value as OptionGroupType }))} value={groupDraft.type}>{Object.entries(groupTypeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</AdminSelect>

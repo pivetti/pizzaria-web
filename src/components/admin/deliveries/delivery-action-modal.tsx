@@ -91,28 +91,28 @@ export function DeliveryActionModal({ action, delivery, drivers, onApply, onClos
       description={copy.description}
     >
       {action === "ASSIGN" && (
-        <label className="block text-sm font-semibold text-[#343434]">
+        <label className="block text-sm font-semibold text-admin-text">
           Entregador
-          <select className="mt-2 min-h-11 w-full rounded-lg border border-[#cbc8c0] bg-white px-3 outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25" value={driverId} onChange={(event) => setDriverId(event.target.value)}>
+          <select className="mt-2 min-h-11 w-full rounded-lg border border-admin-border bg-admin-surface px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/25" value={driverId} onChange={(event) => setDriverId(event.target.value)}>
             <option value="">Selecione um entregador</option>
             {drivers.map((driver) => <option disabled={driver.status !== "ACTIVE"} key={driver.id} value={driver.id}>{driver.name} · {driver.status === "ACTIVE" ? "Ativo" : "Indisponível"}</option>)}
           </select>
-          <span className="mt-2 block font-normal leading-5 text-[#667085]">A lista contém somente perfis fictícios vinculados a esta unidade. Perfis não ativos ficam indisponíveis.</span>
-          {drivers.every((driver) => driver.status !== "ACTIVE") ? <span className="mt-2 block font-semibold text-[#9f2017]" role="status">Nenhum entregador ativo está disponível nesta unidade.</span> : null}
+          <span className="mt-2 block font-normal leading-5 text-admin-muted">A lista contém somente perfis fictícios vinculados a esta unidade. Perfis não ativos ficam indisponíveis.</span>
+          {drivers.every((driver) => driver.status !== "ACTIVE") ? <span className="mt-2 block font-semibold text-danger" role="status">Nenhum entregador ativo está disponível nesta unidade.</span> : null}
         </label>
       )}
 
       {action === "FAIL" && (
-        <label className="block text-sm font-semibold text-[#343434]">
+        <label className="block text-sm font-semibold text-admin-text">
           Motivo da falha
-          <textarea className="mt-2 min-h-28 w-full rounded-lg border border-[#cbc8c0] bg-white p-3 font-normal outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25" maxLength={240} placeholder="Ex.: endereço não localizado" value={reason} onChange={(event) => setReason(event.target.value)} />
-          <span className="mt-2 block font-normal leading-5 text-[#667085]">Campo obrigatório. O texto ficará apenas no estado local da página.</span>
+          <textarea className="mt-2 min-h-28 w-full rounded-lg border border-admin-border bg-admin-surface p-3 font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/25" maxLength={240} placeholder="Ex.: endereço não localizado" value={reason} onChange={(event) => setReason(event.target.value)} />
+          <span className="mt-2 block font-normal leading-5 text-admin-muted">Campo obrigatório. O texto ficará apenas no estado local da página.</span>
         </label>
       )}
 
       {(action === "DEPART" || action === "DELIVER") && (
-        <div className="rounded-lg border border-[#e5e2da] bg-[#f7f6f2] p-4 text-sm leading-6 text-[#475467]">
-          <strong className="block text-[#242424]">{delivery.orderNumber}</strong>
+        <div className="rounded-lg border border-admin-border bg-admin-surface-muted p-4 text-sm leading-6 text-admin-muted">
+          <strong className="block text-admin-text">{delivery.orderNumber}</strong>
           {delivery.customerName} · {delivery.address.neighborhood}
         </div>
       )}

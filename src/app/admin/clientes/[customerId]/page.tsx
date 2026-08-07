@@ -42,10 +42,10 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
           </AdminSection>
           <AdminSection title="Relacionamento" description="Reservas e pagamentos vinculados ao cadastro demonstrativo.">
             <dl className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-lg bg-[#f7f6f2] p-4"><dt className="text-sm text-[#667085]">Reservas</dt><dd className="mt-1 text-xl font-bold">{formatNumber(customerReservations.length)}</dd></div>
-              <div className="rounded-lg bg-[#f7f6f2] p-4"><dt className="text-sm text-[#667085]">Pagamentos</dt><dd className="mt-1 text-xl font-bold">{formatNumber(customerPayments.length)}</dd></div>
-              <div className="rounded-lg bg-[#f7f6f2] p-4"><dt className="text-sm text-[#667085]">Perfil de frequência</dt><dd className="mt-1 font-bold">{customer.orderCount > 1 ? "Recorrente" : customer.orderCount === 1 ? "Novo" : "Sem compras"}</dd></div>
-              <div className="rounded-lg bg-[#f7f6f2] p-4"><dt className="text-sm text-[#667085]">Cupons utilizados</dt><dd className="mt-1 font-bold">Sem vínculo nos mocks</dd></div>
+              <div className="rounded-lg bg-admin-surface-muted p-4"><dt className="text-sm text-admin-muted">Reservas</dt><dd className="mt-1 text-xl font-bold">{formatNumber(customerReservations.length)}</dd></div>
+              <div className="rounded-lg bg-admin-surface-muted p-4"><dt className="text-sm text-admin-muted">Pagamentos</dt><dd className="mt-1 text-xl font-bold">{formatNumber(customerPayments.length)}</dd></div>
+              <div className="rounded-lg bg-admin-surface-muted p-4"><dt className="text-sm text-admin-muted">Perfil de frequência</dt><dd className="mt-1 font-bold">{customer.orderCount > 1 ? "Recorrente" : customer.orderCount === 1 ? "Novo" : "Sem compras"}</dd></div>
+              <div className="rounded-lg bg-admin-surface-muted p-4"><dt className="text-sm text-admin-muted">Cupons utilizados</dt><dd className="mt-1 font-bold">Sem vínculo nos mocks</dd></div>
             </dl>
           </AdminSection>
         </div>
@@ -59,13 +59,13 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
             </dl>
           </AdminSection>
           <AdminSection title="Endereços">
-            <ul className="space-y-3 text-sm">{customer.addresses.map((address) => <li key={address.id} className="rounded-lg border border-[#e5e2da] p-3"><strong>{address.label}{address.primary ? " · Principal" : ""}</strong><p className="mt-1 leading-6 text-[#667085]">{address.street}, {address.number} · {address.neighborhood}<br />{address.city}/{address.state} · {address.postalCode}</p></li>)}</ul>
+            <ul className="space-y-3 text-sm">{customer.addresses.map((address) => <li key={address.id} className="rounded-lg border border-admin-border p-3"><strong>{address.label}{address.primary ? " · Principal" : ""}</strong><p className="mt-1 leading-6 text-admin-muted">{address.street}, {address.number} · {address.neighborhood}<br />{address.city}/{address.state} · {address.postalCode}</p></li>)}</ul>
           </AdminSection>
-          <AdminSection title="Observação interna"><p className="text-sm leading-6 text-[#667085]">{customer.internalNotes ?? "Nenhuma observação interna registrada."}</p></AdminSection>
+          <AdminSection title="Observação interna"><p className="text-sm leading-6 text-admin-muted">{customer.internalNotes ?? "Nenhuma observação interna registrada."}</p></AdminSection>
         </div>
       </div>
     </AdminPage>
   );
 }
 
-function Detail({ label, value }: { label: string; value: string }) { return <div><dt className="font-medium text-[#667085]">{label}</dt><dd className="mt-1 font-semibold text-[#343434]">{value}</dd></div>; }
+function Detail({ label, value }: { label: string; value: string }) { return <div><dt className="font-medium text-admin-muted">{label}</dt><dd className="mt-1 font-semibold text-admin-text">{value}</dd></div>; }

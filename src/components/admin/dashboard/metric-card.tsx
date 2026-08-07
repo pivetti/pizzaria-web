@@ -17,15 +17,15 @@ function getTrendStyles(
   intent: MetricTrendIntent,
 ) {
   if (comparison === 0 || intent === "neutral") {
-    return "bg-neutral-100 text-neutral-700";
+    return "bg-admin-surface-elevated text-admin-muted";
   }
 
   const isPositive =
     intent === "positive-when-up" ? comparison > 0 : comparison < 0;
 
   return isPositive
-    ? "bg-emerald-50 text-emerald-800"
-    : "bg-red-50 text-red-800";
+    ? "bg-success/10 text-success"
+    : "bg-danger/10 text-danger";
 }
 
 export function MetricCard({
@@ -58,13 +58,14 @@ export function MetricCard({
     : "Comparação indisponível para este período.";
 
   return (
-    <article className="rounded-2xl border border-neutral-200 bg-white p-5">
-      <p className="text-sm font-medium leading-5 text-neutral-600">{label}</p>
-      <p className="mt-2 text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
+    <article className="relative overflow-hidden rounded-2xl border border-admin-border bg-admin-surface p-5">
+      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-primary" />
+      <p className="text-sm font-medium leading-5 text-admin-muted">{label}</p>
+      <p className="mt-2 text-2xl font-bold tracking-tight text-admin-text sm:text-3xl">
         {value}
       </p>
       {description ? (
-        <p className="mt-2 text-xs leading-5 text-neutral-500">{description}</p>
+        <p className="mt-2 text-xs leading-5 text-admin-muted">{description}</p>
       ) : null}
       <div className="mt-4 min-h-7">
         {hasComparison && formattedComparison ? (
@@ -77,7 +78,7 @@ export function MetricCard({
             <span className="font-normal">vs. período anterior</span>
           </p>
         ) : (
-          <p className="text-xs text-neutral-500">{accessibleComparison}</p>
+          <p className="text-xs text-admin-muted">{accessibleComparison}</p>
         )}
       </div>
     </article>

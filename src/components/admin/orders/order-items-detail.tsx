@@ -12,12 +12,12 @@ export function OrderItemsDetail({
   readonly highContrast?: boolean;
 }) {
   const surface = highContrast
-    ? "border-white/20 bg-[#1e1e1c] text-white"
-    : "border-[#e5e2da] bg-white text-[#242424]";
-  const muted = highContrast ? "text-[#d5d3cc]" : "text-[#667085]";
+    ? "border-admin-border bg-admin-surface-elevated text-admin-text"
+    : "border-admin-border bg-admin-surface text-admin-text";
+  const muted = highContrast ? "text-admin-muted" : "text-admin-muted";
   const inset = highContrast
-    ? "border-white/15 bg-black/25"
-    : "border-[#ebe8e1] bg-[#f7f6f2]";
+    ? "border-admin-border bg-admin-bg/50"
+    : "border-admin-border bg-admin-surface-muted";
 
   return (
     <ol className="space-y-3">
@@ -93,8 +93,8 @@ export function OrderItemsDetail({
             <div
               className={`mt-3 rounded-lg border p-3 text-sm ${
                 highContrast
-                  ? "border-amber-300 bg-amber-300 text-black"
-                  : "border-[#f0ce8f] bg-[#fff9e8] text-[#654c00]"
+                  ? "border-warning/40 bg-warning/15 text-warning"
+                  : "border-warning/30 bg-warning/10 text-warning"
               }`}
             >
               <strong>Observação do item:</strong> {item.notes}

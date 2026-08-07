@@ -20,12 +20,12 @@ export interface DonutChartProps {
 }
 
 const palette = [
-  "#f59e0b",
-  "#171717",
-  "#2563eb",
-  "#16a34a",
-  "#dc2626",
-  "#a16207",
+  "var(--admin-chart-primary)",
+  "var(--admin-chart-secondary)",
+  "var(--admin-chart-tertiary)",
+  "var(--admin-text)",
+  "var(--admin-border)",
+  "var(--admin-surface-elevated)",
 ];
 
 export function DonutChart({
@@ -45,12 +45,12 @@ export function DonutChart({
 
   if (visibleData.length === 0 || total <= 0) {
     return (
-      <section className="rounded-2xl border border-neutral-200 bg-white p-5">
-        <h3 className="text-base font-semibold text-neutral-950">{title}</h3>
+      <section className="rounded-2xl border border-admin-border bg-admin-surface p-5">
+        <h3 className="text-base font-semibold text-admin-text">{title}</h3>
         {description ? (
-          <p className="mt-1 text-sm leading-6 text-neutral-600">{description}</p>
+          <p className="mt-1 text-sm leading-6 text-admin-muted">{description}</p>
         ) : null}
-        <p className="mt-6 rounded-xl bg-neutral-50 p-6 text-center text-sm text-neutral-600">
+        <p className="mt-6 rounded-xl bg-admin-surface-muted p-6 text-center text-sm text-admin-muted">
           {emptyMessage}
         </p>
       </section>
@@ -58,10 +58,10 @@ export function DonutChart({
   }
 
   return (
-    <section className="rounded-2xl border border-neutral-200 bg-white p-5">
-      <h3 className="text-base font-semibold text-neutral-950">{title}</h3>
+    <section className="rounded-2xl border border-admin-border bg-admin-surface p-5">
+      <h3 className="text-base font-semibold text-admin-text">{title}</h3>
       {description ? (
-        <p className="mt-1 text-sm leading-6 text-neutral-600">{description}</p>
+        <p className="mt-1 text-sm leading-6 text-admin-muted">{description}</p>
       ) : null}
 
       <div className="mt-5 grid items-center gap-5 sm:grid-cols-[minmax(0,220px)_1fr]">
@@ -81,7 +81,7 @@ export function DonutChart({
             cy="100"
             r={radius}
             fill="none"
-            stroke="#f5f5f5"
+            stroke="var(--admin-chart-track)"
             strokeWidth="24"
           />
           {visibleData.map((item, index) => {
@@ -119,7 +119,7 @@ export function DonutChart({
             textAnchor="middle"
             fontSize="12"
             fontWeight="600"
-            fill="#737373"
+            fill="var(--admin-chart-tertiary)"
           >
             {centerLabel}
           </text>
@@ -129,7 +129,7 @@ export function DonutChart({
             textAnchor="middle"
             fontSize="16"
             fontWeight="700"
-            fill="#171717"
+            fill="var(--admin-text)"
           >
             {formatChartValue(total, valueFormat)}
           </text>
@@ -149,8 +149,8 @@ export function DonutChart({
                   style={{ backgroundColor: item.color ?? palette[index % palette.length] }}
                   aria-hidden="true"
                 />
-                <span className="text-neutral-700">{item.label}</span>
-                <span className="text-right font-semibold tabular-nums text-neutral-950">
+                <span className="text-admin-muted">{item.label}</span>
+                <span className="text-right font-semibold tabular-nums text-admin-text">
                   {formatChartValue(percentage, "percent")}
                 </span>
               </li>
@@ -159,14 +159,14 @@ export function DonutChart({
         </ul>
       </div>
 
-      <details className="mt-3 border-t border-neutral-100 pt-2 text-sm">
-        <summary className="flex min-h-11 cursor-pointer items-center font-medium text-neutral-700 hover:text-neutral-950">
+      <details className="mt-3 border-t border-admin-border pt-2 text-sm">
+        <summary className="flex min-h-11 cursor-pointer items-center font-medium text-admin-muted hover:text-admin-text">
           Ver dados em formato de tabela
         </summary>
-        <div className="overflow-hidden rounded-xl border border-neutral-200">
+        <div className="overflow-x-auto rounded-xl border border-admin-border">
           <table className="w-full border-collapse text-left">
             <caption className="sr-only">Dados do gráfico {title}</caption>
-            <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-600">
+            <thead className="bg-admin-surface-muted text-xs uppercase tracking-wide text-admin-muted">
               <tr>
                 <th className="px-3 py-2 font-semibold" scope="col">
                   Categoria
@@ -179,16 +179,16 @@ export function DonutChart({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100">
+            <tbody className="divide-y divide-admin-border">
               {visibleData.map((item, index) => (
                 <tr key={`${item.label}-row-${index}`}>
-                  <th className="px-3 py-2 font-medium text-neutral-800" scope="row">
+                  <th className="px-3 py-2 font-medium text-admin-text" scope="row">
                     {item.label}
                   </th>
-                  <td className="px-3 py-2 text-right tabular-nums text-neutral-700">
+                  <td className="px-3 py-2 text-right tabular-nums text-admin-muted">
                     {item.displayValue ?? formatChartValue(item.value, valueFormat)}
                   </td>
-                  <td className="px-3 py-2 text-right tabular-nums text-neutral-700">
+                  <td className="px-3 py-2 text-right tabular-nums text-admin-muted">
                     {formatChartValue((item.value / total) * 100, "percent")}
                   </td>
                 </tr>

@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 
 export function FormSection({ title, description, children, aside }: { title: string; description?: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section className="rounded-xl border border-[#dedbd3] bg-white">
-      <header className="flex flex-col gap-3 border-b border-[#e5e2da] px-5 py-4 sm:flex-row sm:items-start sm:justify-between">
+    <section className="rounded-xl border border-admin-border bg-admin-surface">
+      <header className="flex flex-col gap-3 border-b border-admin-border px-5 py-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-base font-semibold text-[#242424]">{title}</h2>
-          {description && <p className="mt-1 max-w-2xl text-sm leading-6 text-[#667085]">{description}</p>}
+          <h2 className="text-base font-semibold text-admin-text">{title}</h2>
+          {description && <p className="mt-1 max-w-2xl text-sm leading-6 text-admin-muted">{description}</p>}
         </div>
         {aside}
       </header>

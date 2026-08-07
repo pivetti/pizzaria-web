@@ -88,11 +88,11 @@ export function CombosView({ initialCombos, products, units }: { readonly initia
   }
 
   const columns: AdminColumn<Combo>[] = [
-    { key: "name", header: "Combo", cell: (combo) => <div><strong className="block text-[#242424]">{combo.name}</strong><small className="text-[#667085]">/{combo.slug}</small></div>, sortValue: (combo) => combo.name },
-    { key: "items", header: "Itens", cell: (combo) => <ul className="min-w-[12rem] text-sm text-[#667085]">{combo.items.map((item) => <li key={item.id}>{item.quantity}× {item.productName}</li>)}</ul>, sortValue: (combo) => combo.items.length },
+    { key: "name", header: "Combo", cell: (combo) => <div><strong className="block text-admin-text">{combo.name}</strong><small className="text-admin-muted">/{combo.slug}</small></div>, sortValue: (combo) => combo.name },
+    { key: "items", header: "Itens", cell: (combo) => <ul className="min-w-[12rem] text-sm text-admin-muted">{combo.items.map((item) => <li key={item.id}>{item.quantity}× {item.productName}</li>)}</ul>, sortValue: (combo) => combo.items.length },
     { key: "price", header: "Preço", cell: (combo) => <strong>{formatCurrency(combo.price)}</strong>, sortValue: (combo) => combo.price },
-    { key: "period", header: "Período", cell: (combo) => combo.startsAt || combo.endsAt ? <span className="text-sm text-[#667085]">{combo.startsAt ? formatDate(combo.startsAt) : "Agora"} – {combo.endsAt ? formatDate(combo.endsAt) : "Sem fim"}</span> : "Contínuo" },
-    { key: "status", header: "Status", cell: (combo) => <StatusBadge tone={combo.active ? "success" : "neutral"}>{combo.active ? "Ativo" : "Inativo"}</StatusBadge>, sortValue: (combo) => combo.active ? 1 : 0 },
+    { key: "period", header: "Período", cell: (combo) => combo.startsAt || combo.endsAt ? <span className="text-sm text-admin-muted">{combo.startsAt ? formatDate(combo.startsAt) : "Agora"} – {combo.endsAt ? formatDate(combo.endsAt) : "Sem fim"}</span> : "Contínuo" },
+    { key: "status", header: "Status", cell: (combo) => <StatusBadge tone={combo.active ? "primary" : "neutral"}>{combo.active ? "Ativo" : "Inativo"}</StatusBadge>, sortValue: (combo) => combo.active ? 1 : 0 },
     { key: "actions", header: "Ações", className: "min-w-[14rem]", cell: (combo) => <div className="flex flex-wrap gap-2"><Button onClick={() => openEdit(combo)} size="sm">Editar</Button><Button onClick={() => { setCombos((current) => current.map((item) => item.id === combo.id ? { ...item, active: !item.active } : item)); setNotice(`${combo.name} foi ${combo.active ? "desativado" : "ativado"} localmente.`); }} size="sm" variant="ghost">{combo.active ? "Desativar" : "Ativar"}</Button><Button onClick={() => duplicateCombo(combo)} size="sm" variant="ghost">Duplicar</Button></div> },
   ];
 
@@ -104,13 +104,13 @@ export function CombosView({ initialCombos, products, units }: { readonly initia
       actions={<Button onClick={openNew} variant="primary">Novo combo</Button>}
       metrics={[
         { label: "Combos", value: String(combos.length) },
-        { label: "Ativos", value: String(combos.filter((combo) => combo.active).length), tone: "success" },
+        { label: "Ativos", value: String(combos.filter((combo) => combo.active).length), tone: "primary" },
         { label: "Inativos", value: String(combos.filter((combo) => !combo.active).length) },
         { label: "Produtos combinados", value: String(new Set(combos.flatMap((combo) => combo.items.map((item) => item.productId))).size) },
       ]}
     >
       <DemoDataNotice />
-      {notice && <div className="rounded-lg border border-[#b9dec9] bg-[#edf8f1] px-4 py-3 text-sm text-[#1f6844]" role="status">{notice}</div>}
+      {notice && <div className="rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success" role="status">{notice}</div>}
       <AdminDataTable caption="Combos do cardápio" columns={columns} emptyTitle="Nenhum combo cadastrado" rows={combos} searchPlaceholder="Buscar combo ou produto" searchText={(combo) => `${combo.name} ${combo.slug} ${combo.items.map((item) => item.productName).join(" ")}`} />
 
       <Modal
@@ -121,7 +121,7 @@ export function CombosView({ initialCombos, products, units }: { readonly initia
         title={editingId === "new" ? "Novo combo" : "Editar combo"}
       >
         <div className="space-y-5">
-          {error && <p className="rounded-lg border border-[#efc2bd] bg-[#fff1f0] p-3 text-sm text-[#9f2118]" role="alert">{error}</p>}
+          {error && <p className="rounded-lg border border-danger/30 bg-danger/10 p-3 text-sm text-danger" role="alert">{error}</p>}
           <div className="grid gap-4 sm:grid-cols-2">
             <AdminInput label="Nome" onChange={(event) => setDraft((current) => ({ ...current, name: event.target.value, slug: editingId === "new" ? slugify(event.target.value) : current.slug }))} required value={draft.name} />
             <AdminInput label="Slug" onChange={(event) => setDraft((current) => ({ ...current, slug: slugify(event.target.value) }))} required value={draft.slug} />
@@ -132,9 +132,9 @@ export function CombosView({ initialCombos, products, units }: { readonly initia
             <AdminInput label="Fim (opcional)" onChange={(event) => setDraft((current) => ({ ...current, endsAt: event.target.value }))} type="datetime-local" value={draft.endsAt} />
           </div>
           <fieldset>
-            <legend className="mb-2 text-sm font-semibold text-[#343434]">Produtos do combo</legend>
-            <div className="grid max-h-64 gap-2 overflow-y-auto rounded-lg border border-[#dedbd3] p-3 sm:grid-cols-2">
-              {products.filter((product) => product.active).map((product) => <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg bg-[#faf9f6] px-3 py-2" key={product.id}><input checked={draft.productIds.includes(product.id)} className="h-4 w-4 accent-[#d98500]" onChange={(event) => setDraft((current) => ({ ...current, productIds: event.target.checked ? [...current.productIds, product.id] : current.productIds.filter((id) => id !== product.id) }))} type="checkbox" /><span><strong className="block text-sm">{product.name}</strong><small className="text-[#667085]">{formatCurrency(Math.min(...product.variants.map((variant) => variant.price)))}</small></span></label>)}
+            <legend className="mb-2 text-sm font-semibold text-admin-text">Produtos do combo</legend>
+            <div className="grid max-h-64 gap-2 overflow-y-auto rounded-lg border border-admin-border p-3 sm:grid-cols-2">
+              {products.filter((product) => product.active).map((product) => <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg bg-admin-surface-muted px-3 py-2" key={product.id}><input checked={draft.productIds.includes(product.id)} className="h-4 w-4 accent-primary" onChange={(event) => setDraft((current) => ({ ...current, productIds: event.target.checked ? [...current.productIds, product.id] : current.productIds.filter((id) => id !== product.id) }))} type="checkbox" /><span><strong className="block text-sm">{product.name}</strong><small className="text-admin-muted">{formatCurrency(Math.min(...product.variants.map((variant) => variant.price)))}</small></span></label>)}
             </div>
           </fieldset>
         </div>

@@ -23,7 +23,7 @@ export default async function ProductsReportPage({ searchParams }: { searchParam
   });
   return (
     <AdminPage eyebrow="Relatórios" title="Produtos e categorias" description="Ranking de itens e categorias para apoiar decisões de cardápio." metrics={[
-      { label: "Produtos ativos", value: formatNumber(products.filter((product) => product.active).length), tone: "success" },
+      { label: "Produtos ativos", value: formatNumber(products.filter((product) => product.active).length), tone: "primary" },
       { label: "Categorias", value: formatNumber(filters.categoryIds?.length ?? categories.length) },
       { label: "Faturamento", value: formatCurrency(report.summary.grossRevenue) },
       { label: "Ticket médio", value: formatCurrency(report.summary.averageTicket) },

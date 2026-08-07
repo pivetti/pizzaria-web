@@ -160,8 +160,8 @@ export function ProductForm({ product = null, categories, optionGroups, units }:
       actions={<Button href="/admin/cardapio/produtos">Voltar aos produtos</Button>}
     >
       <DemoDataNotice>Este formulário valida e mantém os valores apenas enquanto a página estiver aberta. Salvar não grava em banco nem publica no cardápio.</DemoDataNotice>
-      {validated && <div className="rounded-lg border border-[#b9dec9] bg-[#edf8f1] px-4 py-3 text-sm font-medium text-[#1f6844]" role="status">Dados válidos. A simulação foi concluída sem persistir alterações.</div>}
-      {Object.keys(errors).length > 0 && <div className="rounded-lg border border-[#efc2bd] bg-[#fff1f0] px-4 py-3 text-sm text-[#9f2118]" role="alert"><strong>Revise o formulário.</strong> Há campos obrigatórios ou valores inválidos.</div>}
+      {validated && <div className="rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm font-medium text-success" role="status">Dados válidos. A simulação foi concluída sem persistir alterações.</div>}
+      {Object.keys(errors).length > 0 && <div className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger" role="alert"><strong>Revise o formulário.</strong> Há campos obrigatórios ou valores inválidos.</div>}
 
       <form className="space-y-5" noValidate onSubmit={submit}>
         <FormSection title="Informações básicas" description="Identificação, conteúdo e organização principal do produto.">
@@ -181,8 +181,8 @@ export function ProductForm({ product = null, categories, optionGroups, units }:
             <div className="md:col-span-2"><AdminTextarea error={errors.description} label="Descrição" maxLength={320} onChange={(event) => setField("description", event.target.value)} required value={draft.description} /></div>
             <AdminSelect error={errors.categoryId} label="Categoria" onChange={(event) => setField("categoryId", event.target.value)} required value={draft.categoryId}><option value="">Selecione</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}{category.active ? "" : " (inativa)"}</option>)}</AdminSelect>
             <AdminSelect label="Tipo" onChange={(event) => setField("type", event.target.value as ProductType)} value={draft.type}>{productTypes.map((type) => <option key={type} value={type}>{getStatusLabel(PRODUCT_TYPE_LABELS, type)}</option>)}</AdminSelect>
-            <div className="md:col-span-2 grid gap-4 rounded-lg border border-dashed border-[#cbc8c0] bg-[#faf9f6] p-4 md:grid-cols-[10rem_1fr] md:items-center">
-              <div className="grid aspect-[4/3] place-items-center rounded-lg bg-[#252421] p-3 text-center text-xs text-white/60" aria-label="Prévia de imagem não disponível">Imagem do produto<br/>será exibida aqui</div>
+            <div className="md:col-span-2 grid gap-4 rounded-lg border border-dashed border-admin-border bg-admin-surface-muted p-4 md:grid-cols-[10rem_1fr] md:items-center">
+              <div className="grid aspect-[4/3] place-items-center rounded-lg bg-admin-surface-elevated p-3 text-center text-xs text-admin-muted" aria-label="Prévia de imagem não disponível">Imagem do produto<br/>será exibida aqui</div>
               <AdminInput hint="Campo preparado para uma URL ou integração futura de upload." label="Imagem (URL opcional)" onChange={(event) => setField("imageUrl", event.target.value)} type="url" value={draft.imageUrl} />
             </div>
           </div>
@@ -206,11 +206,11 @@ export function ProductForm({ product = null, categories, optionGroups, units }:
         </FormSection>
 
         <FormSection title="Variações" description="Cada variação possui SKU, preço, custo e status próprios." aside={<Button onClick={addVariant} size="sm">Adicionar variação</Button>}>
-          {errors.variants && <p className="mb-3 text-sm font-medium text-[#b42318]" role="alert">{errors.variants}</p>}
+          {errors.variants && <p className="mb-3 text-sm font-medium text-danger" role="alert">{errors.variants}</p>}
           <div className="space-y-4">
             {draft.variants.map((variant, index) => (
-              <fieldset className="rounded-lg border border-[#dedbd3] bg-[#faf9f6] p-4" key={variant.id}>
-                <legend className="px-1 text-sm font-semibold text-[#343434]">Variação {index + 1}</legend>
+              <fieldset className="rounded-lg border border-admin-border bg-admin-surface-muted p-4" key={variant.id}>
+                <legend className="px-1 text-sm font-semibold text-admin-text">Variação {index + 1}</legend>
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
                   <AdminInput error={errors[`variant-${variant.id}-name`]} label="Nome" onChange={(event) => updateVariant(variant.id, { name: event.target.value })} required value={variant.name} />
                   <AdminInput error={errors[`variant-${variant.id}-sku`]} label="SKU" onChange={(event) => updateVariant(variant.id, { sku: event.target.value.toUpperCase() })} required value={variant.sku} />
@@ -226,9 +226,9 @@ export function ProductForm({ product = null, categories, optionGroups, units }:
         <FormSection title="Grupos de opções" description="Associe bordas, adicionais e outras escolhas já cadastradas.">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {optionGroups.map((group) => (
-              <label className="flex min-h-16 cursor-pointer items-start gap-3 rounded-lg border border-[#dedbd3] bg-white p-3" key={group.id}>
-                <input checked={draft.optionGroupIds.includes(group.id)} className="mt-1 h-4 w-4 accent-[#d98500]" onChange={(event) => setField("optionGroupIds", event.target.checked ? [...draft.optionGroupIds, group.id] : draft.optionGroupIds.filter((id) => id !== group.id))} type="checkbox" />
-                <span><strong className="block text-sm text-[#343434]">{group.name}</strong><small className="text-[#667085]">{group.options.length} opções · máximo {group.maximumSelections}</small></span>
+              <label className="flex min-h-16 cursor-pointer items-start gap-3 rounded-lg border border-admin-border bg-admin-surface p-3" key={group.id}>
+                <input checked={draft.optionGroupIds.includes(group.id)} className="mt-1 h-4 w-4 accent-primary" onChange={(event) => setField("optionGroupIds", event.target.checked ? [...draft.optionGroupIds, group.id] : draft.optionGroupIds.filter((id) => id !== group.id))} type="checkbox" />
+                <span><strong className="block text-sm text-admin-text">{group.name}</strong><small className="text-admin-muted">{group.options.length} opções · máximo {group.maximumSelections}</small></span>
               </label>
             ))}
           </div>
@@ -240,8 +240,8 @@ export function ProductForm({ product = null, categories, optionGroups, units }:
               const availability = draft.availability.find((item) => item.unitId === unit.id);
               if (!availability) return null;
               return (
-                <fieldset className="rounded-lg border border-[#dedbd3] p-4" key={unit.id}>
-                  <legend className="px-1 text-sm font-semibold text-[#343434]">{unit.name}</legend>
+                <fieldset className="rounded-lg border border-admin-border p-4" key={unit.id}>
+                  <legend className="px-1 text-sm font-semibold text-admin-text">{unit.name}</legend>
                   <div className="grid gap-4 md:grid-cols-3">
                     <AdminToggle checked={availability.available} description="Disponível para venda nesta unidade." label="Disponível" onChange={(checked) => updateAvailability(unit.id, { available: checked })} />
                     <AdminInput disabled={availability.available} label="Retorno programado" onChange={(event) => updateAvailability(unit.id, { unavailableUntil: event.target.value })} type="datetime-local" value={availability.unavailableUntil} />
@@ -253,7 +253,7 @@ export function ProductForm({ product = null, categories, optionGroups, units }:
           </div>
         </FormSection>
 
-        <div className="sticky bottom-3 z-10 flex flex-col-reverse gap-2 rounded-xl border border-[#dedbd3] bg-white/95 p-3 shadow-[0_8px_30px_rgba(35,30,22,.12)] backdrop-blur sm:flex-row sm:justify-end">
+        <div className="sticky bottom-3 z-10 flex flex-col-reverse gap-2 rounded-xl border border-admin-border bg-admin-surface/95 p-3 shadow-xl shadow-black/30 backdrop-blur sm:flex-row sm:justify-end">
           <Button href="/admin/cardapio/produtos">Cancelar</Button>
           <Button type="submit" variant="primary">{editing ? "Validar alterações" : "Validar novo produto"}</Button>
         </div>

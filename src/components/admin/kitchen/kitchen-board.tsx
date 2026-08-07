@@ -53,19 +53,19 @@ const kitchenColumns: ReadonlyArray<{
     status: "CONFIRMED",
     label: "Confirmados",
     description: "Aguardando início do preparo",
-    accent: "bg-blue-400",
+    accent: "bg-info",
   },
   {
     status: "PREPARING",
     label: "Em preparação",
     description: "Produção em andamento",
-    accent: "bg-amber-400",
+    accent: "bg-primary",
   },
   {
     status: "READY",
     label: "Prontos",
     description: "Aguardando retirada ou despacho",
-    accent: "bg-emerald-400",
+    accent: "bg-success",
   },
 ];
 
@@ -167,21 +167,21 @@ export function KitchenBoard({
 
       <div
         ref={boardRef}
-        className="min-h-[36rem] overflow-y-auto rounded-xl bg-[#11110f] p-4 text-white shadow-sm sm:p-5 fullscreen:min-h-screen fullscreen:rounded-none"
+        className="min-h-[36rem] overflow-y-auto rounded-xl bg-admin-bg p-4 text-admin-text shadow-sm sm:p-5 fullscreen:min-h-screen fullscreen:rounded-none"
       >
-        <header className="flex flex-col gap-4 border-b border-white/15 pb-5 xl:flex-row xl:items-end xl:justify-between">
+        <header className="flex flex-col gap-4 border-b border-admin-border pb-5 xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-300">Painel de produção</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">Painel de produção</p>
             <h2 className="mt-1 text-2xl font-black tracking-tight">Fila da cozinha</h2>
-            <p className="mt-2 text-sm text-white/70">
+            <p className="mt-2 text-sm text-admin-muted">
               Referência: {formatDateTime(referenceTime)} · atualização manual
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(12rem,1fr)_minmax(12rem,1fr)_auto]">
-            <label className="grid gap-1 text-xs font-bold text-white/80">
+            <label className="grid gap-1 text-xs font-bold text-admin-muted">
               Unidade
               <select
-                className="min-h-12 rounded-lg border border-white/30 bg-[#252521] px-3 text-sm text-white outline-none focus:border-amber-300"
+                className="min-h-12 rounded-lg border border-admin-border bg-admin-surface px-3 text-sm text-admin-text outline-none focus:border-primary"
                 value={unitId}
                 onChange={(event) => setUnitId(event.currentTarget.value)}
               >
@@ -189,10 +189,10 @@ export function KitchenBoard({
                 {units.map((unit) => <option key={unit.id} value={unit.id}>{unit.name}</option>)}
               </select>
             </label>
-            <label className="grid gap-1 text-xs font-bold text-white/80">
+            <label className="grid gap-1 text-xs font-bold text-admin-muted">
               Área de preparo
               <select
-                className="min-h-12 rounded-lg border border-white/30 bg-[#252521] px-3 text-sm text-white outline-none focus:border-amber-300"
+                className="min-h-12 rounded-lg border border-admin-border bg-admin-surface px-3 text-sm text-admin-text outline-none focus:border-primary"
                 value={area}
                 onChange={(event) => setArea(event.currentTarget.value as KitchenAreaFilter)}
               >
@@ -204,7 +204,7 @@ export function KitchenBoard({
             </label>
             <button
               type="button"
-              className="min-h-12 rounded-lg border border-amber-300 bg-amber-300 px-4 text-sm font-black text-black hover:bg-amber-200 sm:col-span-2 xl:col-span-1"
+              className="min-h-12 rounded-lg border border-primary bg-primary px-4 text-sm font-black text-primary-foreground hover:bg-primary-hover sm:col-span-2 xl:col-span-1"
               onClick={() => { void toggleFullscreen(); }}
             >
               {isFullscreen ? "Sair da tela cheia" : "Abrir em tela cheia"}
@@ -213,7 +213,7 @@ export function KitchenBoard({
         </header>
 
         {feedback ? (
-          <div className="mt-4 rounded-lg border border-sky-300 bg-sky-950 px-4 py-3 text-sm text-sky-100" role="status">
+          <div className="mt-4 rounded-lg border border-info/30 bg-info/10 px-4 py-3 text-sm text-info" role="status">
             {feedback}
           </div>
         ) : null}
@@ -223,15 +223,15 @@ export function KitchenBoard({
             const columnRows = rows.filter(({ status }) => status === column.status);
 
             return (
-              <section key={column.status} className="overflow-hidden rounded-xl border border-white/20 bg-black/20" aria-labelledby={`kitchen-${column.status}`}>
-                <header className="relative border-b border-white/20 bg-[#252521] p-4">
+              <section key={column.status} className="overflow-hidden rounded-xl border border-admin-border bg-admin-surface-muted" aria-labelledby={`kitchen-${column.status}`}>
+                <header className="relative border-b border-admin-border bg-admin-surface p-4">
                   <span className={`absolute inset-y-0 left-0 w-1.5 ${column.accent}`} aria-hidden="true" />
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 id={`kitchen-${column.status}`} className="text-lg font-black">{column.label}</h3>
-                      <p className="mt-1 text-sm text-white/65">{column.description}</p>
+                      <p className="mt-1 text-sm text-admin-muted">{column.description}</p>
                     </div>
-                    <span className="grid min-h-9 min-w-9 place-items-center rounded-full bg-white px-2 font-black text-black" aria-label={`${columnRows.length} pedidos`}>
+                    <span className="grid min-h-9 min-w-9 place-items-center rounded-full bg-admin-surface-elevated px-2 font-black text-admin-text" aria-label={`${columnRows.length} pedidos`}>
                       {formatNumber(columnRows.length)}
                     </span>
                   </div>
@@ -242,29 +242,29 @@ export function KitchenBoard({
                     {columnRows.map(({ order, status }) => {
                       const delayed = isOrderDelayed(order, referenceTime, status);
                       return (
-                        <li key={order.id} className={`rounded-xl border-2 bg-[#181816] p-4 ${delayed ? "border-red-500" : "border-white/20"}`}>
+                        <li key={order.id} className={`rounded-xl border-2 bg-admin-surface-muted p-4 ${delayed ? "border-danger" : "border-admin-border"}`}>
                           <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
                               <Link href={withAdminUnit(`/admin/pedidos/${encodeURIComponent(order.id)}`, adminUnitId)} className="text-xl font-black underline-offset-4 hover:underline">
                                 Pedido {order.number}
                               </Link>
-                              <p className="mt-1 text-sm text-white/70">Criado às {formatTime(order.createdAt)}</p>
+                              <p className="mt-1 text-sm text-admin-muted">Criado às {formatTime(order.createdAt)}</p>
                             </div>
-                            <div className={`rounded-lg px-3 py-2 text-right ${delayed ? "bg-red-600 text-white" : "bg-amber-300 text-black"}`}>
+                            <div className={`rounded-lg px-3 py-2 text-right ${delayed ? "bg-danger text-admin-text" : "bg-primary text-primary-foreground"}`}>
                               <p className="text-xs font-bold uppercase">Tempo decorrido</p>
                               <p className="text-xl font-black tabular-nums">{formatElapsed(order.createdAt, referenceTime)}</p>
                             </div>
                           </div>
 
                           {delayed ? (
-                            <p className="mt-3 rounded-lg bg-red-600 px-3 py-2 text-center text-sm font-black uppercase tracking-wide text-white">
+                            <p className="mt-3 rounded-lg bg-danger px-3 py-2 text-center text-sm font-black uppercase tracking-wide text-admin-text">
                               Pedido atrasado
                             </p>
                           ) : null}
 
                           <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
-                            <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5">{FULFILLMENT_LABELS[order.fulfillmentType]}</span>
-                            <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5">{order.customer.name}</span>
+                            <span className="rounded-full border border-admin-border bg-admin-surface-elevated px-3 py-1.5">{FULFILLMENT_LABELS[order.fulfillmentType]}</span>
+                            <span className="rounded-full border border-admin-border bg-admin-surface-elevated px-3 py-1.5">{order.customer.name}</span>
                           </div>
 
                           <div className="mt-4">
@@ -272,23 +272,23 @@ export function KitchenBoard({
                           </div>
 
                           {order.notes ? (
-                            <div className="mt-4 rounded-lg border-2 border-amber-300 bg-amber-300 p-3 text-base font-bold text-black">
+                            <div className="mt-4 rounded-lg border-2 border-warning/40 bg-warning/15 p-3 text-base font-bold text-warning">
                               Observação do pedido: {order.notes}
                             </div>
                           ) : null}
 
                           <div className="mt-4 grid gap-2 sm:grid-cols-2">
                             {status === "CONFIRMED" ? (
-                              <button type="button" className="min-h-12 rounded-lg bg-amber-300 px-4 font-black text-black hover:bg-amber-200 sm:col-span-2" onClick={() => updateStatus(order, "PREPARING")}>Iniciar preparação</button>
+                              <button type="button" className="min-h-12 rounded-lg bg-primary px-4 font-black text-primary-foreground hover:bg-primary-hover sm:col-span-2" onClick={() => updateStatus(order, "PREPARING")}>Iniciar preparação</button>
                             ) : null}
                             {status === "PREPARING" ? (
-                              <button type="button" className="min-h-12 rounded-lg bg-emerald-400 px-4 font-black text-black hover:bg-emerald-300" onClick={() => updateStatus(order, "READY")}>Marcar como pronto</button>
+                              <button type="button" className="min-h-12 rounded-lg bg-success px-4 font-black text-admin-bg hover:brightness-110" onClick={() => updateStatus(order, "READY")}>Marcar como pronto</button>
                             ) : null}
                             {getPreviousKitchenStatus(status) ? (
-                              <button type="button" className="min-h-12 rounded-lg border border-white/40 bg-transparent px-4 font-bold text-white hover:bg-white/10" onClick={() => requestReversal(order, status)}>Voltar status</button>
+                              <button type="button" className="min-h-12 rounded-lg border border-admin-border bg-transparent px-4 font-bold text-admin-text hover:bg-admin-surface" onClick={() => requestReversal(order, status)}>Voltar status</button>
                             ) : null}
                             {status === "READY" ? (
-                              <Link href={withAdminUnit(`/admin/pedidos/${encodeURIComponent(order.id)}`, adminUnitId)} className="flex min-h-12 items-center justify-center rounded-lg bg-white px-4 font-black text-black sm:col-span-2">Abrir pedido</Link>
+                              <Link href={withAdminUnit(`/admin/pedidos/${encodeURIComponent(order.id)}`, adminUnitId)} className="flex min-h-12 items-center justify-center rounded-lg bg-admin-surface-elevated px-4 font-black text-admin-text sm:col-span-2">Abrir pedido</Link>
                             ) : null}
                           </div>
                         </li>
@@ -296,7 +296,7 @@ export function KitchenBoard({
                     })}
                   </ol>
                 ) : (
-                  <p className="p-8 text-center text-sm text-white/65">Nenhum pedido nesta etapa.</p>
+                  <p className="p-8 text-center text-sm text-admin-muted">Nenhum pedido nesta etapa.</p>
                 )}
               </section>
             );

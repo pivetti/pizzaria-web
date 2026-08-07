@@ -28,20 +28,20 @@ const priorityStyles: Record<
   INFO: {
     label: "Informação",
     symbol: "i",
-    badge: "bg-blue-100 text-blue-800",
-    border: "border-l-blue-600",
+    badge: "bg-info/15 text-info",
+    border: "border-l-info",
   },
   WARNING: {
     label: "Atenção",
     symbol: "!",
-    badge: "bg-amber-100 text-amber-900",
-    border: "border-l-amber-600",
+    badge: "bg-warning/15 text-warning",
+    border: "border-l-warning",
   },
   CRITICAL: {
     label: "Crítico",
     symbol: "!!",
-    badge: "bg-red-100 text-red-900",
-    border: "border-l-red-600",
+    badge: "bg-danger/15 text-danger",
+    border: "border-l-danger",
   },
 };
 
@@ -53,7 +53,7 @@ function AlertAction({ alert }: { alert: DashboardAlert }) {
   return (
     <Link
       href={alert.href}
-      className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-neutral-900 underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-amber-800"
+      className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-admin-text underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
     >
       {alert.actionLabel ?? "Ver registro"}
       <span className="sr-only">: {alert.title}</span>
@@ -70,23 +70,23 @@ export function AlertsPanel({
 }: AlertsPanelProps) {
   return (
     <section
-      className="rounded-2xl border border-neutral-200 bg-white p-5"
+      className="rounded-2xl border border-admin-border bg-admin-surface p-5"
       aria-labelledby="dashboard-alerts-heading"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2
             id="dashboard-alerts-heading"
-            className="text-lg font-bold text-neutral-950"
+            className="text-lg font-bold text-admin-text"
           >
             {title}
           </h2>
-          <p className="mt-1 text-sm leading-6 text-neutral-600">{description}</p>
+          <p className="mt-1 text-sm leading-6 text-admin-muted">{description}</p>
         </div>
         {viewAllHref ? (
           <Link
             href={viewAllHref}
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-neutral-700 hover:text-neutral-950"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-admin-muted hover:text-primary"
           >
             Ver todos
           </Link>
@@ -101,7 +101,7 @@ export function AlertsPanel({
             return (
               <li
                 key={alert.id}
-                className={`rounded-xl border border-neutral-200 border-l-4 bg-white p-4 ${priority.border}`}
+                className={`rounded-xl border border-admin-border border-l-4 bg-admin-surface-elevated p-4 ${priority.border}`}
               >
                 <div className="flex items-start gap-3">
                   <span
@@ -112,19 +112,19 @@ export function AlertsPanel({
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-neutral-950">{alert.title}</p>
+                      <p className="font-semibold text-admin-text">{alert.title}</p>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wide ${priority.badge}`}
                       >
                         {priority.label}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm leading-6 text-neutral-600">
+                    <p className="mt-1 text-sm leading-6 text-admin-muted">
                       {alert.description}
                     </p>
                     {alert.occurredAtLabel ? (
                       <time
-                        className="mt-2 block text-xs text-neutral-500"
+                        className="mt-2 block text-xs text-admin-muted"
                         dateTime={alert.occurredAt}
                       >
                         {alert.occurredAtLabel}
@@ -138,7 +138,7 @@ export function AlertsPanel({
           })}
         </ul>
       ) : (
-        <p className="mt-4 rounded-xl bg-emerald-50 p-5 text-sm font-medium text-emerald-900">
+        <p className="mt-4 rounded-xl border border-success/30 bg-success/10 p-5 text-sm font-medium text-success">
           {emptyMessage}
         </p>
       )}

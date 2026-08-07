@@ -93,45 +93,45 @@ export function AdminDataTable<T extends { id: string }>({
   }
 
   return (
-    <section className="overflow-hidden rounded-xl border border-[#dedbd3] bg-white" aria-label={caption}>
-      <div className="flex flex-col gap-3 border-b border-[#e5e2da] p-4 lg:flex-row lg:items-center lg:justify-between">
+    <section className="overflow-hidden rounded-xl border border-admin-border bg-admin-surface" aria-label={caption}>
+      <div className="flex flex-col gap-3 border-b border-admin-border p-4 lg:flex-row lg:items-center lg:justify-between">
         <label className="relative block w-full max-w-md">
           <span className="sr-only">{searchPlaceholder}</span>
-          <svg aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <svg aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-admin-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input
             type="search"
             value={query}
             onChange={(event) => { setQuery(event.target.value); setPage(1); }}
             placeholder={searchPlaceholder}
-            className="min-h-11 w-full rounded-lg border border-[#cbc8c0] bg-white py-2 pl-10 pr-3 text-sm outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25"
+            className="min-h-11 w-full rounded-lg border border-admin-border bg-admin-surface-elevated py-2 pl-10 pr-3 text-sm text-admin-text outline-none placeholder:text-admin-muted focus:border-primary focus:ring-2 focus:ring-primary/25"
           />
         </label>
         {toolbar && <div className="flex flex-wrap items-center gap-2">{toolbar}</div>}
       </div>
 
       {selected.length > 0 && (
-        <div className="flex min-h-11 items-center justify-between gap-3 border-b border-[#f0c36a] bg-[#fff7df] px-4 py-2 text-sm" role="status">
+        <div className="flex min-h-11 items-center justify-between gap-3 border-b border-primary/40 bg-primary/10 px-4 py-2 text-sm text-admin-text" role="status">
           <span><strong>{selected.length}</strong> {selected.length === 1 ? "item selecionado" : "itens selecionados"}</span>
-          <button type="button" className="font-semibold text-[#8b5700] underline-offset-4 hover:underline" onClick={() => updateSelection([])}>Limpar seleção</button>
+          <button type="button" className="font-semibold text-primary underline-offset-4 hover:underline" onClick={() => updateSelection([])}>Limpar seleção</button>
         </div>
       )}
 
       {visibleRows.length === 0 ? (
         <div className="px-6 py-16 text-center">
-          <div className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-[#f1efe9] text-[#667085]" aria-hidden="true">—</div>
-          <h3 className="mt-4 font-semibold text-[#242424]">{emptyTitle}</h3>
-          <p className="mt-1 text-sm text-[#667085]">{emptyDescription}</p>
+          <div className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-admin-surface-elevated text-admin-muted" aria-hidden="true">—</div>
+          <h3 className="mt-4 font-semibold text-admin-text">{emptyTitle}</h3>
+          <p className="mt-1 text-sm text-admin-muted">{emptyDescription}</p>
         </div>
       ) : (
         <>
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full border-collapse text-left text-sm">
               <caption className="sr-only">{caption}</caption>
-              <thead className="bg-[#f7f6f2] text-xs font-semibold uppercase tracking-[0.04em] text-[#667085]">
+              <thead className="bg-admin-surface-muted text-xs font-semibold uppercase tracking-[0.04em] text-admin-muted">
                 <tr>
                   {selectable && (
                     <th scope="col" className="w-12 px-4 py-3">
-                      <input type="checkbox" aria-label="Selecionar itens desta página" checked={allVisibleSelected} onChange={toggleAllVisible} className="h-4 w-4 accent-[#d98500]" />
+                      <input type="checkbox" aria-label="Selecionar itens desta página" checked={allVisibleSelected} onChange={toggleAllVisible} className="h-4 w-4 accent-primary" />
                     </th>
                   )}
                   {columns.map((column) => (
@@ -146,7 +146,7 @@ export function AdminDataTable<T extends { id: string }>({
                       className={`whitespace-nowrap px-4 py-3 ${column.className ?? ""}`}
                     >
                       {column.sortValue ? (
-                        <button type="button" onClick={() => toggleSort(column)} className="inline-flex min-h-8 items-center gap-1 rounded px-1 text-left hover:bg-black/5" aria-label={`Ordenar por ${column.header}`}>
+                        <button type="button" onClick={() => toggleSort(column)} className="inline-flex min-h-8 items-center gap-1 rounded px-1 text-left hover:bg-admin-surface-elevated" aria-label={`Ordenar por ${column.header}`}>
                           {column.header}
                           <span aria-hidden="true">{sort?.key === column.key ? (sort.direction === "asc" ? "↑" : "↓") : "↕"}</span>
                         </button>
@@ -155,12 +155,12 @@ export function AdminDataTable<T extends { id: string }>({
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ebe8e1]">
+              <tbody className="divide-y divide-admin-border">
                 {visibleRows.map((row) => (
-                  <tr key={row.id} className="text-[#343434] hover:bg-[#fbfaf7]">
+                  <tr key={row.id} className="text-admin-text hover:bg-admin-surface-elevated">
                     {selectable && (
                       <td className="px-4 py-3">
-                        <input type="checkbox" aria-label={`Selecionar item ${row.id}`} checked={selected.includes(row.id)} onChange={() => updateSelection(selected.includes(row.id) ? selected.filter((id) => id !== row.id) : [...selected, row.id])} className="h-4 w-4 accent-[#d98500]" />
+                        <input type="checkbox" aria-label={`Selecionar item ${row.id}`} checked={selected.includes(row.id)} onChange={() => updateSelection(selected.includes(row.id) ? selected.filter((id) => id !== row.id) : [...selected, row.id])} className="h-4 w-4 accent-primary" />
                       </td>
                     )}
                     {columns.map((column) => <td key={column.key} className={`px-4 py-3 align-middle ${column.className ?? ""}`}>{column.cell(row)}</td>)}
@@ -170,20 +170,20 @@ export function AdminDataTable<T extends { id: string }>({
             </table>
           </div>
 
-          <div className="divide-y divide-[#ebe8e1] md:hidden">
+          <div className="divide-y divide-admin-border md:hidden">
             {visibleRows.map((row) => (
               <article key={row.id} className="p-4">
                 {selectable && (
-                  <label className="mb-3 flex min-h-10 items-center gap-2 text-sm font-semibold text-[#667085]">
-                    <input type="checkbox" checked={selected.includes(row.id)} onChange={() => updateSelection(selected.includes(row.id) ? selected.filter((id) => id !== row.id) : [...selected, row.id])} className="h-4 w-4 accent-[#d98500]" /> Selecionar
+                  <label className="mb-3 flex min-h-10 items-center gap-2 text-sm font-semibold text-admin-muted">
+                    <input type="checkbox" checked={selected.includes(row.id)} onChange={() => updateSelection(selected.includes(row.id) ? selected.filter((id) => id !== row.id) : [...selected, row.id])} className="h-4 w-4 accent-primary" /> Selecionar
                   </label>
                 )}
                 {renderMobile ? renderMobile(row) : (
                   <dl className="grid gap-3">
                     {columns.map((column) => (
                       <div key={column.key} className="grid grid-cols-[minmax(6rem,0.4fr)_1fr] items-start gap-3">
-                        <dt className="text-xs font-semibold uppercase tracking-wide text-[#667085]">{column.header}</dt>
-                        <dd className="min-w-0 break-words text-sm text-[#343434]">{column.cell(row)}</dd>
+                        <dt className="text-xs font-semibold uppercase tracking-wide text-admin-muted">{column.header}</dt>
+                        <dd className="min-w-0 break-words text-sm text-admin-text">{column.cell(row)}</dd>
                       </div>
                     ))}
                   </dl>
@@ -194,14 +194,14 @@ export function AdminDataTable<T extends { id: string }>({
         </>
       )}
 
-      <footer className="flex flex-col gap-3 border-t border-[#e5e2da] px-4 py-3 text-sm text-[#667085] sm:flex-row sm:items-center sm:justify-between">
+      <footer className="flex flex-col gap-3 border-t border-admin-border px-4 py-3 text-sm text-admin-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
           {filteredRows.length === 0 ? "0 resultados" : `${(safePage - 1) * pageSize + 1}–${Math.min(safePage * pageSize, filteredRows.length)} de ${filteredRows.length}`}
         </p>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={safePage === 1} className="min-h-10 rounded-lg border border-[#cbc8c0] px-3 font-semibold text-[#343434] disabled:opacity-40">Anterior</button>
+          <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={safePage === 1} className="min-h-10 rounded-lg border border-admin-border bg-admin-surface-elevated px-3 font-semibold text-admin-text disabled:opacity-40">Anterior</button>
           <span aria-live="polite" className="min-w-20 text-center">Página {safePage} de {pageCount}</span>
-          <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={safePage === pageCount} className="min-h-10 rounded-lg border border-[#cbc8c0] px-3 font-semibold text-[#343434] disabled:opacity-40">Próxima</button>
+          <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={safePage === pageCount} className="min-h-10 rounded-lg border border-admin-border bg-admin-surface-elevated px-3 font-semibold text-admin-text disabled:opacity-40">Próxima</button>
         </div>
       </footer>
     </section>

@@ -42,42 +42,42 @@ const columns: ReadonlyArray<KanbanColumnDefinition> = [
     label: "Novos",
     description: "Aguardando pagamento ou confirmação",
     statuses: ["DRAFT", "PENDING_PAYMENT", "PENDING_CONFIRMATION"],
-    accent: "bg-amber-500",
+    accent: "bg-warning",
   },
   {
     id: "confirmed",
     label: "Confirmados",
     description: "Prontos para entrar na cozinha",
     statuses: ["CONFIRMED"],
-    accent: "bg-blue-600",
+    accent: "bg-info",
   },
   {
     id: "preparing",
     label: "Em preparação",
     description: "Pedidos em produção",
     statuses: ["PREPARING"],
-    accent: "bg-orange-600",
+    accent: "bg-primary",
   },
   {
     id: "ready",
     label: "Prontos",
     description: "Aguardando retirada ou despacho",
     statuses: ["READY"],
-    accent: "bg-emerald-600",
+    accent: "bg-success",
   },
   {
     id: "delivery",
     label: "Em entrega",
     description: "Pedidos em rota",
     statuses: ["OUT_FOR_DELIVERY"],
-    accent: "bg-sky-600",
+    accent: "bg-info",
   },
   {
     id: "completed",
     label: "Concluídos",
     description: "Fluxo operacional encerrado",
     statuses: ["COMPLETED"],
-    accent: "bg-neutral-700",
+    accent: "bg-success",
   },
 ];
 
@@ -122,10 +122,10 @@ export function OrderKanbanView({
       description="Acompanhe as seis etapas do fluxo e avance os pedidos sem arrastar cartões."
       actions={
         <>
-          <label className="grid gap-1 text-xs font-semibold text-[#667085]">
+          <label className="grid gap-1 text-xs font-semibold text-admin-muted">
             Unidade
             <select
-              className="min-h-11 rounded-lg border border-[#cbc8c0] bg-white px-3 text-sm text-[#343434]"
+              className="min-h-11 rounded-lg border border-admin-border bg-admin-surface px-3 text-sm text-admin-text"
               value={unitId}
               onChange={(event) => setUnitId(event.currentTarget.value)}
             >
@@ -151,7 +151,7 @@ export function OrderKanbanView({
       </DemoDataNotice>
 
       {feedback ? (
-        <div className="rounded-lg border border-[#b8d5ec] bg-[#eef7fd] px-4 py-3 text-sm text-[#155c8f]" role="status">
+        <div className="rounded-lg border border-info/30 bg-info/10 px-4 py-3 text-sm text-info" role="status">
           {feedback}
         </div>
       ) : null}
@@ -161,15 +161,15 @@ export function OrderKanbanView({
           const columnRows = rows.filter(({ status }) => column.statuses.includes(status));
 
           return (
-            <section key={column.id} className="overflow-hidden rounded-xl border border-[#dedbd3] bg-[#f7f6f2]" aria-labelledby={`kanban-${column.id}`}>
-              <header className="relative border-b border-[#dedbd3] bg-white p-4">
+            <section key={column.id} className="overflow-hidden rounded-xl border border-admin-border bg-admin-surface-muted" aria-labelledby={`kanban-${column.id}`}>
+              <header className="relative border-b border-admin-border bg-admin-surface p-4">
                 <span className={`absolute inset-y-0 left-0 w-1 ${column.accent}`} aria-hidden="true" />
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h2 id={`kanban-${column.id}`} className="font-bold text-[#242424]">{column.label}</h2>
-                    <p className="mt-1 text-xs leading-5 text-[#667085]">{column.description}</p>
+                    <h2 id={`kanban-${column.id}`} className="font-bold text-admin-text">{column.label}</h2>
+                    <p className="mt-1 text-xs leading-5 text-admin-muted">{column.description}</p>
                   </div>
-                  <span className="grid min-h-8 min-w-8 place-items-center rounded-full bg-[#eeece6] px-2 text-sm font-bold text-[#343434]" aria-label={`${columnRows.length} pedidos`}>
+                  <span className="grid min-h-8 min-w-8 place-items-center rounded-full bg-admin-surface-muted px-2 text-sm font-bold text-admin-text" aria-label={`${columnRows.length} pedidos`}>
                     {formatNumber(columnRows.length)}
                   </span>
                 </div>
@@ -182,13 +182,13 @@ export function OrderKanbanView({
                     const delayed = isOrderDelayed(order, referenceTime, status);
 
                     return (
-                      <li key={order.id} className={`rounded-xl border bg-white p-4 ${delayed ? "border-[#d92d20]" : "border-[#dedbd3]"}`}>
+                      <li key={order.id} className={`rounded-xl border bg-admin-surface p-4 ${delayed ? "border-danger/30" : "border-admin-border"}`}>
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <Link href={withAdminUnit(`/admin/pedidos/${encodeURIComponent(order.id)}`, adminUnitId)} className="font-bold text-[#242424] underline-offset-4 hover:underline">
+                            <Link href={withAdminUnit(`/admin/pedidos/${encodeURIComponent(order.id)}`, adminUnitId)} className="font-bold text-admin-text underline-offset-4 hover:underline">
                               Pedido {order.number}
                             </Link>
-                            <p className="mt-1 text-xs font-semibold text-[#667085]">
+                            <p className="mt-1 text-xs font-semibold text-admin-muted">
                               Há {formatElapsed(order.createdAt, referenceTime)}
                             </p>
                           </div>
@@ -196,24 +196,24 @@ export function OrderKanbanView({
                         </div>
 
                         {delayed ? (
-                          <p className="mt-3 rounded-md bg-[#fff1f0] px-2 py-1 text-xs font-bold text-[#9f2118]">
+                          <p className="mt-3 rounded-md bg-danger/10 px-2 py-1 text-xs font-bold text-danger">
                             Atrasado em relação à previsão
                           </p>
                         ) : null}
 
                         <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
-                          <div><dt className="text-xs text-[#667085]">Cliente</dt><dd className="mt-0.5 font-semibold text-[#343434]">{order.customer.name}</dd></div>
-                          <div><dt className="text-xs text-[#667085]">Tipo</dt><dd className="mt-0.5 text-[#343434]">{FULFILLMENT_LABELS[order.fulfillmentType]}</dd></div>
-                          <div><dt className="text-xs text-[#667085]">Total</dt><dd className="mt-0.5 font-bold text-[#242424]">{formatCurrency(order.totals.total)}</dd></div>
-                          <div><dt className="text-xs text-[#667085]">Pagamento</dt><dd className="mt-0.5 text-[#343434]">{PAYMENT_METHOD_LABELS[order.paymentMethod]}</dd></div>
+                          <div><dt className="text-xs text-admin-muted">Cliente</dt><dd className="mt-0.5 font-semibold text-admin-text">{order.customer.name}</dd></div>
+                          <div><dt className="text-xs text-admin-muted">Tipo</dt><dd className="mt-0.5 text-admin-text">{FULFILLMENT_LABELS[order.fulfillmentType]}</dd></div>
+                          <div><dt className="text-xs text-admin-muted">Total</dt><dd className="mt-0.5 font-bold text-admin-text">{formatCurrency(order.totals.total)}</dd></div>
+                          <div><dt className="text-xs text-admin-muted">Pagamento</dt><dd className="mt-0.5 text-admin-text">{PAYMENT_METHOD_LABELS[order.paymentMethod]}</dd></div>
                         </dl>
 
-                        <div className="mt-3 rounded-lg bg-[#f7f6f2] p-3 text-sm text-[#343434]">
+                        <div className="mt-3 rounded-lg bg-admin-surface-muted p-3 text-sm text-admin-text">
                           <strong>Itens:</strong> {summarizeItems(order) || "Sem itens"}
                         </div>
 
                         {order.notes || order.items.some((item) => item.notes) ? (
-                          <div className="mt-3 rounded-lg border border-[#f0ce8f] bg-[#fff9e8] p-3 text-sm text-[#654c00]">
+                          <div className="mt-3 rounded-lg border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
                             <strong>Observação importante:</strong> {order.notes ?? order.items.find((item) => item.notes)?.notes}
                           </div>
                         ) : null}
@@ -233,7 +233,7 @@ export function OrderKanbanView({
                   })}
                 </ol>
               ) : (
-                <p className="p-8 text-center text-sm text-[#667085]">Nenhum pedido nesta etapa.</p>
+                <p className="p-8 text-center text-sm text-admin-muted">Nenhum pedido nesta etapa.</p>
               )}
             </section>
           );

@@ -116,9 +116,9 @@ export function ReservationActionModal({ action, reservation, tables, onApply, o
       description={copy.description}
     >
       {(action === "SEAT" || action === "RESCHEDULE") && (
-        <label className="block text-sm font-semibold text-[#343434]">
+        <label className="block text-sm font-semibold text-admin-text">
           Mesa
-          <select className="mt-2 min-h-11 w-full rounded-lg border border-[#cbc8c0] bg-white px-3 outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25" value={tableId} onChange={(event) => setTableId(event.target.value)}>
+          <select className="mt-2 min-h-11 w-full rounded-lg border border-admin-border bg-admin-surface px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/25" value={tableId} onChange={(event) => setTableId(event.target.value)}>
             <option value="">Sem mesa definida</option>
             {tables.map((table) => <option disabled={!table.active || table.temporarilyUnavailable} key={table.id} value={table.id}>{table.name} · {table.area} · {table.capacity} lugares{table.temporarilyUnavailable ? " · indisponível" : ""}</option>)}
           </select>
@@ -127,21 +127,21 @@ export function ReservationActionModal({ action, reservation, tables, onApply, o
 
       {action === "RESCHEDULE" && (
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <label className="block text-sm font-semibold text-[#343434]">Data e hora<input className="mt-2 min-h-11 w-full rounded-lg border border-[#cbc8c0] px-3 font-normal outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25" type="datetime-local" value={startsAt} onChange={(event) => setStartsAt(event.target.value)} /></label>
-          <label className="block text-sm font-semibold text-[#343434]">Duração (min)<input className="mt-2 min-h-11 w-full rounded-lg border border-[#cbc8c0] px-3 font-normal outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25" min="30" step="15" type="number" value={duration} onChange={(event) => setDuration(event.target.value)} /></label>
+          <label className="block text-sm font-semibold text-admin-text">Data e hora<input className="mt-2 min-h-11 w-full rounded-lg border border-admin-border px-3 font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/25" type="datetime-local" value={startsAt} onChange={(event) => setStartsAt(event.target.value)} /></label>
+          <label className="block text-sm font-semibold text-admin-text">Duração (min)<input className="mt-2 min-h-11 w-full rounded-lg border border-admin-border px-3 font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/25" min="30" step="15" type="number" value={duration} onChange={(event) => setDuration(event.target.value)} /></label>
         </div>
       )}
 
       {(action === "CANCEL" || action === "NOTE") && (
-        <label className="block text-sm font-semibold text-[#343434]">
+        <label className="block text-sm font-semibold text-admin-text">
           {action === "CANCEL" ? "Motivo do cancelamento" : "Nota interna"}
-          <textarea className="mt-2 min-h-28 w-full rounded-lg border border-[#cbc8c0] p-3 font-normal outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25" maxLength={300} placeholder={action === "CANCEL" ? "Informe o motivo" : "Registre uma observação para a equipe"} value={note} onChange={(event) => setNote(event.target.value)} />
-          <span className="mt-2 block font-normal text-[#667085]">Mínimo de 3 caracteres. Nenhum dado será persistido.</span>
+          <textarea className="mt-2 min-h-28 w-full rounded-lg border border-admin-border p-3 font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/25" maxLength={300} placeholder={action === "CANCEL" ? "Informe o motivo" : "Registre uma observação para a equipe"} value={note} onChange={(event) => setNote(event.target.value)} />
+          <span className="mt-2 block font-normal text-admin-muted">Mínimo de 3 caracteres. Nenhum dado será persistido.</span>
         </label>
       )}
 
       {!(["SEAT", "RESCHEDULE", "CANCEL", "NOTE"] as ReadonlyArray<ReservationAction>).includes(action) && (
-        <div className="rounded-lg border border-[#e5e2da] bg-[#f7f6f2] p-4 text-sm leading-6 text-[#475467]"><strong className="block text-[#242424]">{reservation.code}</strong>{reservation.customerName} · {reservation.partySize} pessoas</div>
+        <div className="rounded-lg border border-admin-border bg-admin-surface-muted p-4 text-sm leading-6 text-admin-muted"><strong className="block text-admin-text">{reservation.code}</strong>{reservation.customerName} · {reservation.partySize} pessoas</div>
       )}
     </Modal>
   );

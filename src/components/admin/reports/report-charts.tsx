@@ -7,7 +7,11 @@ export function ReportCharts({ charts, ids }: { charts: ReadonlyArray<DashboardC
   return <section className="grid min-w-0 gap-4 lg:grid-cols-2" aria-label="Gráficos do relatório">{selected.map((chart) => {
     const data = chart.series[0]?.points.map((point) => ({ label: point.label, value: point.value })) ?? [];
     const format = chart.valueFormat === "CURRENCY" ? "currency" : chart.valueFormat === "PERCENTAGE" ? "percent" : "number";
-    return chart.kind === "DONUT" ? <DonutChart key={chart.id} title={chart.title} description={chart.description} data={data} /> : <AccessibleBarChart key={chart.id} title={chart.title} description={chart.description} data={data} valueFormat={format} color={chart.series[0]?.color} />;
+    const color = chart.id === "cancellations"
+      ? "var(--danger)"
+      : chart.id === "orders-by-day" || chart.id === "orders-by-hour" || chart.id === "sales-by-unit"
+        ? "var(--admin-chart-secondary)"
+        : "var(--admin-chart-primary)";
+    return chart.kind === "DONUT" ? <DonutChart key={chart.id} title={chart.title} description={chart.description} data={data} /> : <AccessibleBarChart key={chart.id} title={chart.title} description={chart.description} data={data} valueFormat={format} color={color} />;
   })}</section>;
 }
-

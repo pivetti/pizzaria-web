@@ -73,7 +73,7 @@ export function AccessibleBarChart({
   data,
   description,
   valueFormat = "number",
-  color = "#f59e0b",
+  color = "var(--admin-chart-primary)",
   emptyMessage = "Não há dados para o período selecionado.",
 }: AccessibleBarChartProps) {
   const visibleData = data.filter(
@@ -83,16 +83,16 @@ export function AccessibleBarChart({
   if (visibleData.length === 0) {
     return (
       <section
-        className="rounded-2xl border border-neutral-200 bg-white p-5"
+        className="rounded-2xl border border-admin-border bg-admin-surface p-5"
         aria-label={title}
       >
-        <h3 className="text-base font-semibold text-neutral-950">
+        <h3 className="text-base font-semibold text-admin-text">
           {title}
         </h3>
         {description ? (
-          <p className="mt-1 text-sm leading-6 text-neutral-600">{description}</p>
+          <p className="mt-1 text-sm leading-6 text-admin-muted">{description}</p>
         ) : null}
-        <p className="mt-6 rounded-xl bg-neutral-50 p-6 text-center text-sm text-neutral-600">
+        <p className="mt-6 rounded-xl bg-admin-surface-muted p-6 text-center text-sm text-admin-muted">
           {emptyMessage}
         </p>
       </section>
@@ -107,11 +107,11 @@ export function AccessibleBarChart({
   const ticks = [0, 1, 2, 3, 4];
 
   return (
-    <section className="rounded-2xl border border-neutral-200 bg-white p-5">
+    <section className="rounded-2xl border border-admin-border bg-admin-surface p-5">
       <div>
-        <h3 className="text-base font-semibold text-neutral-950">{title}</h3>
+        <h3 className="text-base font-semibold text-admin-text">{title}</h3>
         {description ? (
-          <p className="mt-1 text-sm leading-6 text-neutral-600">{description}</p>
+          <p className="mt-1 text-sm leading-6 text-admin-muted">{description}</p>
         ) : null}
       </div>
 
@@ -139,7 +139,7 @@ export function AccessibleBarChart({
                 x2={chartWidth - padding.right}
                 y1={y}
                 y2={y}
-                stroke="#e5e7eb"
+                stroke="var(--admin-chart-grid)"
                 strokeWidth="1"
               />
               <text
@@ -147,7 +147,7 @@ export function AccessibleBarChart({
                 y={y + 4}
                 textAnchor="end"
                 fontSize="11"
-                fill="#737373"
+                fill="var(--admin-chart-tertiary)"
               >
                 {formatAxisValue(value, valueFormat)}
               </text>
@@ -180,7 +180,7 @@ export function AccessibleBarChart({
                 y={chartHeight - padding.bottom + 22}
                 textAnchor="middle"
                 fontSize="11"
-                fill="#525252"
+                fill="var(--admin-chart-tertiary)"
               >
                 <title>{item.label}</title>
                 {shortenLabel(item.label)}
@@ -190,14 +190,14 @@ export function AccessibleBarChart({
         })}
       </svg>
 
-      <details className="mt-2 border-t border-neutral-100 pt-2 text-sm">
-        <summary className="flex min-h-11 cursor-pointer items-center font-medium text-neutral-700 hover:text-neutral-950">
+      <details className="mt-2 border-t border-admin-border pt-2 text-sm">
+        <summary className="flex min-h-11 cursor-pointer items-center font-medium text-admin-muted hover:text-admin-text">
           Ver dados em formato de tabela
         </summary>
-        <div className="overflow-hidden rounded-xl border border-neutral-200">
+        <div className="overflow-x-auto rounded-xl border border-admin-border">
           <table className="w-full border-collapse text-left">
             <caption className="sr-only">Dados do gráfico {title}</caption>
-            <thead className="bg-neutral-50 text-xs uppercase tracking-wide text-neutral-600">
+            <thead className="bg-admin-surface-muted text-xs uppercase tracking-wide text-admin-muted">
               <tr>
                 <th className="px-3 py-2 font-semibold" scope="col">
                   Categoria
@@ -207,18 +207,18 @@ export function AccessibleBarChart({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100">
+            <tbody className="divide-y divide-admin-border">
               {visibleData.map((item, index) => (
                 <tr key={`${item.label}-row-${index}`}>
-                  <th className="px-3 py-2 font-medium text-neutral-800" scope="row">
+                  <th className="px-3 py-2 font-medium text-admin-text" scope="row">
                     {item.label}
                     {item.description ? (
-                      <span className="block font-normal text-neutral-500">
+                      <span className="block font-normal text-admin-muted">
                         {item.description}
                       </span>
                     ) : null}
                   </th>
-                  <td className="px-3 py-2 text-right tabular-nums text-neutral-700">
+                  <td className="px-3 py-2 text-right tabular-nums text-admin-muted">
                     {item.displayValue ?? formatChartValue(item.value, valueFormat)}
                   </td>
                 </tr>

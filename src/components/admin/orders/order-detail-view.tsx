@@ -47,11 +47,11 @@ function DetailList({
   readonly rows: ReadonlyArray<{ label: string; value: React.ReactNode }>;
 }) {
   return (
-    <dl className="divide-y divide-[#ebe8e1] text-sm">
+    <dl className="divide-y divide-admin-border text-sm">
       {rows.map((row) => (
         <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-          <dt className="font-medium text-[#667085]">{row.label}</dt>
-          <dd className="min-w-0 text-[#343434]">{row.value}</dd>
+          <dt className="font-medium text-admin-muted">{row.label}</dt>
+          <dd className="min-w-0 text-admin-text">{row.value}</dd>
         </div>
       ))}
     </dl>
@@ -177,7 +177,7 @@ export function OrderDetailView({
       </DemoDataNotice>
 
       {feedback ? (
-        <div className="rounded-lg border border-[#b8d5ec] bg-[#eef7fd] px-4 py-3 text-sm text-[#155c8f]" role="status">
+        <div className="rounded-lg border border-info/30 bg-info/10 px-4 py-3 text-sm text-info" role="status">
           {feedback}
         </div>
       ) : null}
@@ -211,8 +211,8 @@ export function OrderDetailView({
             <DetailList
               rows={[
                 { label: "Cliente", value: order.customer.name },
-                { label: "Telefone", value: <a className="font-semibold underline decoration-[#d98500] underline-offset-4" href={`tel:${order.customer.phone}`}>{order.customer.phone}</a> },
-                { label: "E-mail", value: order.customer.email ? <a className="underline decoration-[#d98500] underline-offset-4" href={`mailto:${order.customer.email}`}>{order.customer.email}</a> : "Não informado" },
+                { label: "Telefone", value: <a className="font-semibold underline decoration-primary underline-offset-4" href={`tel:${order.customer.phone}`}>{order.customer.phone}</a> },
+                { label: "E-mail", value: order.customer.email ? <a className="underline decoration-primary underline-offset-4" href={`mailto:${order.customer.email}`}>{order.customer.email}</a> : "Não informado" },
                 { label: "Recebimento", value: FULFILLMENT_LABELS[order.fulfillmentType] },
                 { label: "Endereço", value: addressText(order) },
                 { label: "Ponto de referência", value: order.deliveryAddress?.reference ?? "Não informado" },
@@ -222,13 +222,13 @@ export function OrderDetailView({
           </AdminSection>
 
           <AdminSection title="Histórico de status" description="Alterações locais são identificadas como demonstração.">
-            <ol className="relative space-y-4 border-l border-[#dedbd3] pl-5">
+            <ol className="relative space-y-4 border-l border-admin-border pl-5">
               {history.slice().reverse().map((entry) => (
                 <li key={entry.id} className="relative">
-                  <span className="absolute -left-[1.47rem] top-1.5 h-2.5 w-2.5 rounded-full bg-[#d98500] ring-4 ring-white" aria-hidden="true" />
-                  <div className="flex flex-wrap items-center gap-2"><OrderStatusBadge status={entry.toStatus} /><time className="text-xs text-[#667085]" dateTime={entry.changedAt}>{formatDateTime(entry.changedAt)}</time></div>
-                  <p className="mt-1 text-sm text-[#343434]">Responsável: <strong>{entry.changedByName}</strong></p>
-                  {entry.note ? <p className="mt-1 text-sm text-[#667085]">{entry.note}</p> : null}
+                  <span className="absolute -left-[1.47rem] top-1.5 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-admin-surface" aria-hidden="true" />
+                  <div className="flex flex-wrap items-center gap-2"><OrderStatusBadge status={entry.toStatus} /><time className="text-xs text-admin-muted" dateTime={entry.changedAt}>{formatDateTime(entry.changedAt)}</time></div>
+                  <p className="mt-1 text-sm text-admin-text">Responsável: <strong>{entry.changedByName}</strong></p>
+                  {entry.note ? <p className="mt-1 text-sm text-admin-muted">{entry.note}</p> : null}
                 </li>
               ))}
             </ol>
@@ -238,18 +238,18 @@ export function OrderDetailView({
             {auditLogs.length > 0 ? (
               <ul className="space-y-3">
                 {auditLogs.map((log) => (
-                  <li key={log.id} className="rounded-lg border border-[#e5e2da] p-3 text-sm">
-                    <div className="flex flex-wrap items-center justify-between gap-2"><strong>{log.action}</strong><time className="text-xs text-[#667085]" dateTime={log.occurredAt}>{formatDateTime(log.occurredAt)}</time></div>
-                    <p className="mt-1 text-[#667085]">{log.description}</p>
-                    <p className="mt-1 text-xs text-[#667085]">Usuário: {log.employeeName}{log.ipAddress ? ` · IP ${log.ipAddress}` : ""}</p>
+                  <li key={log.id} className="rounded-lg border border-admin-border p-3 text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2"><strong>{log.action}</strong><time className="text-xs text-admin-muted" dateTime={log.occurredAt}>{formatDateTime(log.occurredAt)}</time></div>
+                    <p className="mt-1 text-admin-muted">{log.description}</p>
+                    <p className="mt-1 text-xs text-admin-muted">Usuário: {log.employeeName}{log.ipAddress ? ` · IP ${log.ipAddress}` : ""}</p>
                     {log.before || log.after ? (
-                      <details className="mt-2"><summary className="min-h-10 cursor-pointer py-2 font-semibold">Ver dados anteriores e posteriores</summary><div className="grid gap-2 md:grid-cols-2"><pre className="overflow-auto rounded bg-[#f7f6f2] p-2 text-xs">{JSON.stringify(log.before ?? {}, null, 2)}</pre><pre className="overflow-auto rounded bg-[#f7f6f2] p-2 text-xs">{JSON.stringify(log.after ?? {}, null, 2)}</pre></div></details>
+                      <details className="mt-2"><summary className="min-h-10 cursor-pointer py-2 font-semibold">Ver dados anteriores e posteriores</summary><div className="grid gap-2 md:grid-cols-2"><pre className="overflow-auto rounded bg-admin-surface-muted p-2 text-xs">{JSON.stringify(log.before ?? {}, null, 2)}</pre><pre className="overflow-auto rounded bg-admin-surface-muted p-2 text-xs">{JSON.stringify(log.after ?? {}, null, 2)}</pre></div></details>
                     ) : null}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="rounded-lg bg-[#f7f6f2] p-4 text-sm text-[#667085]">Nenhum log de auditoria relacionado a este pedido.</p>
+              <p className="rounded-lg bg-admin-surface-muted p-4 text-sm text-admin-muted">Nenhum log de auditoria relacionado a este pedido.</p>
             )}
           </AdminSection>
         </div>
@@ -271,11 +271,11 @@ export function OrderDetailView({
 
           <AdminSection title="Valores">
             <dl className="space-y-3 text-sm">
-              <div className="flex justify-between gap-4"><dt className="text-[#667085]">Subtotal</dt><dd>{formatCurrency(order.totals.subtotal)}</dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-[#667085]">Desconto</dt><dd className="text-[#26734d]">− {formatCurrency(order.totals.discount)}</dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-[#667085]">Taxa de entrega</dt><dd>{formatCurrency(order.totals.deliveryFee)}</dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-[#667085]">Taxa de serviço</dt><dd>{formatCurrency(order.totals.serviceFee)}</dd></div>
-              <div className="flex justify-between gap-4 border-t border-[#dedbd3] pt-3 text-base font-bold"><dt>Total</dt><dd>{formatCurrency(order.totals.total)}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-admin-muted">Subtotal</dt><dd>{formatCurrency(order.totals.subtotal)}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-admin-muted">Desconto</dt><dd className="text-success">− {formatCurrency(order.totals.discount)}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-admin-muted">Taxa de entrega</dt><dd>{formatCurrency(order.totals.deliveryFee)}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-admin-muted">Taxa de serviço</dt><dd>{formatCurrency(order.totals.serviceFee)}</dd></div>
+              <div className="flex justify-between gap-4 border-t border-admin-border pt-3 text-base font-bold"><dt>Total</dt><dd>{formatCurrency(order.totals.total)}</dd></div>
             </dl>
           </AdminSection>
 
@@ -294,28 +294,28 @@ export function OrderDetailView({
 
           <AdminSection title="Observações">
             <div className="space-y-3 text-sm">
-              <div className="rounded-lg bg-[#f7f6f2] p-3"><strong>Do pedido</strong><p className="mt-1 whitespace-pre-wrap text-[#667085]">{orderNotes || "Nenhuma observação."}</p></div>
-              <div className="rounded-lg bg-[#f7f6f2] p-3"><strong>Nota interna</strong><p className="mt-1 whitespace-pre-wrap text-[#667085]">{internalNotes || "Nenhuma nota interna."}</p></div>
-              {status === "CANCELED" ? <div className="rounded-lg border border-[#efc2bd] bg-[#fff1f0] p-3 text-[#9f2118]"><strong>Motivo do cancelamento</strong><p className="mt-1">{cancellationReason || "Não informado"}</p></div> : null}
+              <div className="rounded-lg bg-admin-surface-muted p-3"><strong>Do pedido</strong><p className="mt-1 whitespace-pre-wrap text-admin-muted">{orderNotes || "Nenhuma observação."}</p></div>
+              <div className="rounded-lg bg-admin-surface-muted p-3"><strong>Nota interna</strong><p className="mt-1 whitespace-pre-wrap text-admin-muted">{internalNotes || "Nenhuma nota interna."}</p></div>
+              {status === "CANCELED" ? <div className="rounded-lg border border-danger/30 bg-danger/10 p-3 text-danger"><strong>Motivo do cancelamento</strong><p className="mt-1">{cancellationReason || "Não informado"}</p></div> : null}
             </div>
           </AdminSection>
 
           <AdminSection title="Entrega vinculada">
             {delivery ? (
               <DetailList rows={[
-                { label: "Código", value: <Link href={`/admin/entregas/${encodeURIComponent(delivery.id)}`} className="font-semibold underline decoration-[#d98500] underline-offset-4">{delivery.id}</Link> },
+                { label: "Código", value: <Link href={`/admin/entregas/${encodeURIComponent(delivery.id)}`} className="font-semibold underline decoration-primary underline-offset-4">{delivery.id}</Link> },
                 { label: "Status", value: DELIVERY_STATUS_LABELS[delivery.status] },
                 { label: "Entregador", value: delivery.driver?.name ?? "Não atribuído" },
                 { label: "Previsão", value: formatDateTime(delivery.expectedAt) },
                 { label: "Saída", value: delivery.departedAt ? formatDateTime(delivery.departedAt) : "Ainda não saiu" },
               ]} />
             ) : (
-              <p className="text-sm text-[#667085]">Nenhuma entrega vinculada a este pedido.</p>
+              <p className="text-sm text-admin-muted">Nenhuma entrega vinculada a este pedido.</p>
             )}
           </AdminSection>
 
           <AdminSection title="Comprovantes">
-            <p className="text-sm leading-6 text-[#667085]">Nenhum comprovante disponível no modo demonstração. O painel está preparado para receber documentos do provedor futuramente.</p>
+            <p className="text-sm leading-6 text-admin-muted">Nenhum comprovante disponível no modo demonstração. O painel está preparado para receber documentos do provedor futuramente.</p>
           </AdminSection>
         </aside>
       </div>
@@ -328,11 +328,11 @@ export function OrderDetailView({
         size="sm"
         footer={<><Button onClick={() => setCancelOpen(false)}>Manter pedido</Button><Button variant="danger" disabled={cancelDraft.trim().length < 3} onClick={confirmCancellation}>Confirmar cancelamento</Button></>}
       >
-        <label className="grid gap-2 text-sm font-semibold text-[#343434]">
+        <label className="grid gap-2 text-sm font-semibold text-admin-text">
           Motivo do cancelamento
-          <textarea className="min-h-28 rounded-lg border border-[#cbc8c0] p-3 font-normal outline-none focus:border-[#d98500]" value={cancelDraft} onChange={(event) => setCancelDraft(event.currentTarget.value)} placeholder="Descreva o motivo para registrar no histórico" />
+          <textarea className="min-h-28 rounded-lg border border-admin-border p-3 font-normal outline-none focus:border-primary" value={cancelDraft} onChange={(event) => setCancelDraft(event.currentTarget.value)} placeholder="Descreva o motivo para registrar no histórico" />
         </label>
-        <p className="mt-2 text-xs text-[#667085]">Mínimo de 3 caracteres.</p>
+        <p className="mt-2 text-xs text-admin-muted">Mínimo de 3 caracteres.</p>
       </Modal>
 
       <Modal
@@ -342,9 +342,9 @@ export function OrderDetailView({
         description="A edição permanecerá somente nesta página demonstrativa."
         footer={<><Button onClick={() => setNoteEditor(null)}>Cancelar</Button><Button variant="primary" onClick={saveNote}>Salvar localmente</Button></>}
       >
-        <label className="grid gap-2 text-sm font-semibold text-[#343434]">
+        <label className="grid gap-2 text-sm font-semibold text-admin-text">
           {noteEditor === "ORDER" ? "Observação do pedido" : "Nota visível somente à equipe"}
-          <textarea className="min-h-32 rounded-lg border border-[#cbc8c0] p-3 font-normal outline-none focus:border-[#d98500]" value={noteDraft} onChange={(event) => setNoteDraft(event.currentTarget.value)} />
+          <textarea className="min-h-32 rounded-lg border border-admin-border p-3 font-normal outline-none focus:border-primary" value={noteDraft} onChange={(event) => setNoteDraft(event.currentTarget.value)} />
         </label>
       </Modal>
 
@@ -357,9 +357,9 @@ export function OrderDetailView({
         footer={<><Button onClick={() => setRefundOpen(false)}>Cancelar</Button><Button variant="danger" disabled={!validRefund} onClick={confirmRefund}>Confirmar estorno local</Button></>}
       >
         <div className="grid gap-4">
-          <label className="grid gap-2 text-sm font-semibold text-[#343434]">Valor do estorno<input aria-describedby="refund-amount-help" aria-invalid={Boolean(refundAmountError)} type="number" min="0.01" max={maximumRefund} step="0.01" inputMode="decimal" value={refundAmount} onChange={(event) => setRefundAmount(event.currentTarget.value)} className="min-h-11 rounded-lg border border-[#cbc8c0] px-3 font-normal" /><span className={refundAmountError ? "text-xs font-normal text-[#9f2017]" : "text-xs font-normal text-[#667085]"} id="refund-amount-help">{refundAmountError || `Saldo disponível: ${formatCurrency(maximumRefund)}.`}</span></label>
-          <label className="grid gap-2 text-sm font-semibold text-[#343434]">Motivo<textarea aria-describedby="refund-reason-help" aria-invalid={Boolean(refundReasonError)} value={refundReason} onChange={(event) => setRefundReason(event.currentTarget.value)} className="min-h-28 rounded-lg border border-[#cbc8c0] p-3 font-normal" placeholder="Descreva o motivo do estorno" /><span className={refundReasonError ? "text-xs font-normal text-[#9f2017]" : "text-xs font-normal text-[#667085]"} id="refund-reason-help">{refundReasonError || "Mínimo de 3 caracteres."}</span></label>
-          <p className="text-xs text-[#667085]">O fluxo real também exigirá permissão e validação no servidor.</p>
+          <label className="grid gap-2 text-sm font-semibold text-admin-text">Valor do estorno<input aria-describedby="refund-amount-help" aria-invalid={Boolean(refundAmountError)} type="number" min="0.01" max={maximumRefund} step="0.01" inputMode="decimal" value={refundAmount} onChange={(event) => setRefundAmount(event.currentTarget.value)} className="min-h-11 rounded-lg border border-admin-border px-3 font-normal" /><span className={refundAmountError ? "text-xs font-normal text-danger" : "text-xs font-normal text-admin-muted"} id="refund-amount-help">{refundAmountError || `Saldo disponível: ${formatCurrency(maximumRefund)}.`}</span></label>
+          <label className="grid gap-2 text-sm font-semibold text-admin-text">Motivo<textarea aria-describedby="refund-reason-help" aria-invalid={Boolean(refundReasonError)} value={refundReason} onChange={(event) => setRefundReason(event.currentTarget.value)} className="min-h-28 rounded-lg border border-admin-border p-3 font-normal" placeholder="Descreva o motivo do estorno" /><span className={refundReasonError ? "text-xs font-normal text-danger" : "text-xs font-normal text-admin-muted"} id="refund-reason-help">{refundReasonError || "Mínimo de 3 caracteres."}</span></label>
+          <p className="text-xs text-admin-muted">O fluxo real também exigirá permissão e validação no servidor.</p>
         </div>
       </Modal>
     </AdminPage>

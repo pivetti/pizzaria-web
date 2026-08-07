@@ -61,10 +61,10 @@ export function ResourceList({
       key: "actions",
       header: "Ações",
       cell: (record) => record.href ? (
-        <Link href={record.href} className="inline-flex min-h-10 items-center rounded-lg px-2 font-semibold text-[#8b5700] hover:bg-[#fff4cf] hover:text-[#654000]">
+        <Link href={record.href} className="inline-flex min-h-10 items-center rounded-lg px-2 font-semibold text-primary hover:bg-primary/10">
           Ver detalhes <span className="ml-1" aria-hidden="true">→</span>
         </Link>
-      ) : <span className="text-[#98a2b3]">—</span>,
+      ) : <span className="text-admin-muted">—</span>,
     });
   }
 
@@ -78,9 +78,9 @@ export function ResourceList({
       searchText={(record) => Object.values(record.values).join(" ")}
       emptyTitle={emptyTitle}
       toolbar={filterField && options.length > 0 ? (
-        <label className="flex min-h-11 items-center gap-2 text-sm font-semibold text-[#343434]">
+        <label className="flex min-h-11 items-center gap-2 text-sm font-semibold text-admin-text">
           <span className="sr-only">Filtrar lista</span>
-          <select value={filter} onChange={(event) => setFilter(event.target.value)} className="min-h-11 rounded-lg border border-[#cbc8c0] bg-white px-3 outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25">
+          <select value={filter} onChange={(event) => setFilter(event.target.value)} className="min-h-11 rounded-lg border border-admin-border bg-admin-surface-elevated px-3 text-admin-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/25">
             <option value="all">{filterLabel}</option>
             {options.map((option) => <option value={option} key={option}>{option}</option>)}
           </select>
@@ -101,11 +101,15 @@ function formatCell(value: string | number, format: ResourceField["format"]) {
 function InlineStatus({ value }: { value: string }) {
   const normalized = value.toLocaleLowerCase("pt-BR");
   const tone = /cancel|falh|crític|sem estoque|esgot|bloque|inativ|indispon|desativ|expir|suspens|não compareceu/.test(normalized)
-    ? "border-[#f0b4af] bg-[#fff1f0] text-[#9f2017]"
-    : /ativo|normal|pago|conclu|confirm|entregue|disponível/.test(normalized)
-      ? "border-[#a9d7bd] bg-[#edf8f1] text-[#1f6846]"
-      : /pendente|baixo|atenção|atras|aguardando/.test(normalized)
-        ? "border-[#edd28e] bg-[#fff8e5] text-[#805100]"
-        : "border-[#cbd5e1] bg-[#f5f7fa] text-[#475467]";
+    ? "border-danger/35 bg-danger/10 text-danger"
+    : /pago|conclu|entregue|pronto|normal/.test(normalized)
+      ? "border-success/35 bg-success/10 text-success"
+      : /ativo|disponível|preparando|agendado/.test(normalized)
+        ? "border-primary/35 bg-primary/10 text-primary"
+        : /confirm|em rota|atribuído/.test(normalized)
+          ? "border-info/35 bg-info/10 text-info"
+          : /pendente|baixo|atenção|atras|aguardando|processamento/.test(normalized)
+            ? "border-warning/35 bg-warning/10 text-warning"
+            : "border-admin-border bg-admin-surface-elevated text-admin-muted";
   return <span className={`inline-flex min-h-7 items-center rounded-full border px-2.5 py-1 text-xs font-semibold ${tone}`}><span aria-hidden="true" className="mr-1.5">●</span>{value}</span>;
 }

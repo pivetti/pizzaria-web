@@ -56,12 +56,12 @@ export function CategoriesView({ initialCategories, products }: { readonly initi
   }
 
   const columns: AdminColumn<Category>[] = [
-    { key: "order", header: "Ordem", cell: (category) => <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#f1efe9] font-semibold">{category.order}</span>, sortValue: (category) => category.order },
-    { key: "name", header: "Categoria", cell: (category) => <div><strong className="block text-[#242424]">{category.name}</strong><small className="text-[#667085]">/{category.slug}</small></div>, sortValue: (category) => category.name },
-    { key: "description", header: "Descrição", cell: (category) => <span className="block max-w-sm text-[#667085]">{category.description ?? "Sem descrição"}</span> },
+    { key: "order", header: "Ordem", cell: (category) => <span className="grid h-8 w-8 place-items-center rounded-lg bg-admin-surface-muted font-semibold">{category.order}</span>, sortValue: (category) => category.order },
+    { key: "name", header: "Categoria", cell: (category) => <div><strong className="block text-admin-text">{category.name}</strong><small className="text-admin-muted">/{category.slug}</small></div>, sortValue: (category) => category.name },
+    { key: "description", header: "Descrição", cell: (category) => <span className="block max-w-sm text-admin-muted">{category.description ?? "Sem descrição"}</span> },
     { key: "products", header: "Produtos", cell: (category) => String(productCounts.get(category.id) ?? 0), sortValue: (category) => productCounts.get(category.id) ?? 0 },
     { key: "updated", header: "Atualizada", cell: (category) => formatDate(category.updatedAt), sortValue: (category) => category.updatedAt },
-    { key: "status", header: "Status", cell: (category) => <StatusBadge tone={category.active ? "success" : "neutral"}>{category.active ? "Ativa" : "Inativa"}</StatusBadge>, sortValue: (category) => category.active ? 1 : 0 },
+    { key: "status", header: "Status", cell: (category) => <StatusBadge tone={category.active ? "primary" : "neutral"}>{category.active ? "Ativa" : "Inativa"}</StatusBadge>, sortValue: (category) => category.active ? 1 : 0 },
     { key: "actions", header: "Ações", cell: (category) => <div className="flex flex-wrap gap-2"><Button onClick={() => openEdit(category)} size="sm">Editar</Button><Button onClick={() => { setCategories((current) => current.map((item) => item.id === category.id ? { ...item, active: !item.active } : item)); setNotice(`${category.name} foi ${category.active ? "desativada" : "ativada"} localmente.`); }} size="sm" variant="ghost">{category.active ? "Desativar" : "Ativar"}</Button></div> },
   ];
 
@@ -73,13 +73,13 @@ export function CategoriesView({ initialCategories, products }: { readonly initi
       actions={<Button onClick={openNew} variant="primary">Nova categoria</Button>}
       metrics={[
         { label: "Categorias", value: String(categories.length) },
-        { label: "Ativas", value: String(categories.filter((category) => category.active).length), tone: "success" },
+        { label: "Ativas", value: String(categories.filter((category) => category.active).length), tone: "primary" },
         { label: "Inativas", value: String(categories.filter((category) => !category.active).length) },
         { label: "Produtos vinculados", value: String(products.length) },
       ]}
     >
       <DemoDataNotice />
-      {notice && <div className="rounded-lg border border-[#b9dec9] bg-[#edf8f1] px-4 py-3 text-sm text-[#1f6844]" role="status">{notice}</div>}
+      {notice && <div className="rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success" role="status">{notice}</div>}
       <AdminDataTable caption="Categorias do cardápio" columns={columns} pageSize={10} rows={[...categories].sort((left, right) => left.order - right.order)} searchPlaceholder="Buscar categoria" searchText={(category) => `${category.name} ${category.slug} ${category.description ?? ""}`} />
 
       <Modal
@@ -90,7 +90,7 @@ export function CategoriesView({ initialCategories, products }: { readonly initi
         title={dialogMode === "new" ? "Nova categoria" : "Editar categoria"}
       >
         <div className="space-y-4">
-          {error && <p className="rounded-lg border border-[#efc2bd] bg-[#fff1f0] p-3 text-sm text-[#9f2118]" role="alert">{error}</p>}
+          {error && <p className="rounded-lg border border-danger/30 bg-danger/10 p-3 text-sm text-danger" role="alert">{error}</p>}
           <AdminInput label="Nome" onChange={(event) => setDraft((current) => ({ ...current, name: event.target.value, slug: dialogMode === "new" ? slugify(event.target.value) : current.slug }))} required value={draft.name} />
           <AdminInput label="Slug" onChange={(event) => setDraft((current) => ({ ...current, slug: slugify(event.target.value) }))} required value={draft.slug} />
           <AdminTextarea label="Descrição" onChange={(event) => setDraft((current) => ({ ...current, description: event.target.value }))} value={draft.description} />

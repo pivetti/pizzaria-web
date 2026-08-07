@@ -62,7 +62,7 @@ export function ProductsView({ initialProducts, categories }: { readonly initial
     {
       key: "product",
       header: "Produto",
-      cell: (product) => <div className="min-w-[12rem]"><strong className="block text-[#242424]">{product.name}</strong><span className="text-xs text-[#667085]">/{product.slug}</span></div>,
+      cell: (product) => <div className="min-w-[12rem]"><strong className="block text-admin-text">{product.name}</strong><span className="text-xs text-admin-muted">/{product.slug}</span></div>,
       sortValue: (product) => product.name,
     },
     { key: "category", header: "Categoria", cell: (product) => categoryNames.get(product.categoryId) ?? "Sem categoria", sortValue: (product) => categoryNames.get(product.categoryId) ?? "" },
@@ -72,7 +72,7 @@ export function ProductsView({ initialProducts, categories }: { readonly initial
     {
       key: "status",
       header: "Status",
-      cell: (product) => <div className="flex flex-wrap gap-1"><StatusBadge tone={product.active ? "success" : "neutral"}>{product.active ? "Ativo" : "Inativo"}</StatusBadge>{product.featured && <StatusBadge tone="primary">Destaque</StatusBadge>}</div>,
+      cell: (product) => <div className="flex flex-wrap gap-1"><StatusBadge tone={product.active ? "primary" : "neutral"}>{product.active ? "Ativo" : "Inativo"}</StatusBadge>{product.featured && <StatusBadge tone="primary">Destaque</StatusBadge>}</div>,
       sortValue: (product) => product.active ? 1 : 0,
     },
     {
@@ -90,9 +90,9 @@ export function ProductsView({ initialProducts, categories }: { readonly initial
   ];
 
   const toolbar = <>
-    <label><span className="sr-only">Filtrar por categoria</span><select className="min-h-10 rounded-lg border border-[#cbc8c0] bg-white px-3 text-sm" onChange={(event) => setCategoryId(event.target.value)} value={categoryId}><option value="all">Todas as categorias</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
-    <label><span className="sr-only">Filtrar por tipo</span><select className="min-h-10 rounded-lg border border-[#cbc8c0] bg-white px-3 text-sm" onChange={(event) => setType(event.target.value as ProductType | "all")} value={type}><option value="all">Todos os tipos</option>{productTypes.map((value) => <option key={value} value={value}>{getStatusLabel(PRODUCT_TYPE_LABELS, value)}</option>)}</select></label>
-    <label><span className="sr-only">Filtrar por status</span><select className="min-h-10 rounded-lg border border-[#cbc8c0] bg-white px-3 text-sm" onChange={(event) => setStatus(event.target.value as typeof status)} value={status}><option value="all">Todos os status</option><option value="active">Ativos</option><option value="inactive">Inativos</option><option value="featured">Em destaque</option></select></label>
+    <label><span className="sr-only">Filtrar por categoria</span><select className="min-h-10 rounded-lg border border-admin-border bg-admin-surface px-3 text-sm" onChange={(event) => setCategoryId(event.target.value)} value={categoryId}><option value="all">Todas as categorias</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
+    <label><span className="sr-only">Filtrar por tipo</span><select className="min-h-10 rounded-lg border border-admin-border bg-admin-surface px-3 text-sm" onChange={(event) => setType(event.target.value as ProductType | "all")} value={type}><option value="all">Todos os tipos</option>{productTypes.map((value) => <option key={value} value={value}>{getStatusLabel(PRODUCT_TYPE_LABELS, value)}</option>)}</select></label>
+    <label><span className="sr-only">Filtrar por status</span><select className="min-h-10 rounded-lg border border-admin-border bg-admin-surface px-3 text-sm" onChange={(event) => setStatus(event.target.value as typeof status)} value={status}><option value="all">Todos os status</option><option value="active">Ativos</option><option value="inactive">Inativos</option><option value="featured">Em destaque</option></select></label>
     {selectedIds.length > 0 && <><Button onClick={() => patchSelection(true)} size="sm">Ativar seleção</Button><Button onClick={() => patchSelection(false)} size="sm">Desativar seleção</Button></>}
   </>;
 
@@ -104,13 +104,13 @@ export function ProductsView({ initialProducts, categories }: { readonly initial
       actions={<Button href="/admin/cardapio/produtos/novo" variant="primary">Novo produto</Button>}
       metrics={[
         { label: "Total", value: String(products.length), detail: "Produtos demonstrativos" },
-        { label: "Ativos", value: String(products.filter((product) => product.active).length), tone: "success" },
+        { label: "Ativos", value: String(products.filter((product) => product.active).length), tone: "primary" },
         { label: "Destaques", value: String(products.filter((product) => product.featured).length) },
         { label: "Indisponíveis", value: String(products.filter((product) => product.availability.some((availability) => !availability.available)).length), tone: "warning" },
       ]}
     >
       <DemoDataNotice />
-      {notice && <div className="rounded-lg border border-[#b9dec9] bg-[#edf8f1] px-4 py-3 text-sm text-[#1f6844]" role="status">{notice}</div>}
+      {notice && <div className="rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success" role="status">{notice}</div>}
       <AdminDataTable
         caption="Produtos do cardápio"
         columns={columns}
@@ -118,7 +118,7 @@ export function ProductsView({ initialProducts, categories }: { readonly initial
         emptyTitle="Nenhum produto encontrado"
         onSelectionChange={setSelectedIds}
         pageSize={8}
-        renderMobile={(product) => <div className="space-y-3"><div><strong className="text-base text-[#242424]">{product.name}</strong><p className="text-xs text-[#667085]">{categoryNames.get(product.categoryId)} · {getStatusLabel(PRODUCT_TYPE_LABELS, product.type)}</p></div><div className="flex items-center justify-between"><span className="font-semibold">{formatCurrency(Math.min(...product.variants.map((variant) => variant.price)))}</span><StatusBadge tone={product.active ? "success" : "neutral"}>{product.active ? "Ativo" : "Inativo"}</StatusBadge></div><div className="flex flex-wrap gap-2">{product.id.startsWith("local-copy-") ? <Button ariaLabel="A cópia local ainda não possui rota persistida" disabled size="sm">Editar</Button> : <Button href={`/admin/cardapio/produtos/${product.id}`} size="sm">Editar</Button>}<Button onClick={() => duplicateProduct(product)} size="sm">Duplicar</Button><Button onClick={() => setArchiveTarget(product)} size="sm" variant="ghost">Excluir</Button></div></div>}
+        renderMobile={(product) => <div className="space-y-3"><div><strong className="text-base text-admin-text">{product.name}</strong><p className="text-xs text-admin-muted">{categoryNames.get(product.categoryId)} · {getStatusLabel(PRODUCT_TYPE_LABELS, product.type)}</p></div><div className="flex items-center justify-between"><span className="font-semibold">{formatCurrency(Math.min(...product.variants.map((variant) => variant.price)))}</span><StatusBadge tone={product.active ? "primary" : "neutral"}>{product.active ? "Ativo" : "Inativo"}</StatusBadge></div><div className="flex flex-wrap gap-2">{product.id.startsWith("local-copy-") ? <Button ariaLabel="A cópia local ainda não possui rota persistida" disabled size="sm">Editar</Button> : <Button href={`/admin/cardapio/produtos/${product.id}`} size="sm">Editar</Button>}<Button onClick={() => duplicateProduct(product)} size="sm">Duplicar</Button><Button onClick={() => setArchiveTarget(product)} size="sm" variant="ghost">Excluir</Button></div></div>}
         rows={visibleProducts}
         searchPlaceholder="Buscar por nome, slug, SKU ou descrição"
         searchText={(product) => [product.name, product.slug, product.description, ...product.variants.map((variant) => variant.sku)].join(" ")}

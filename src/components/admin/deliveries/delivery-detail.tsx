@@ -28,14 +28,14 @@ export function DeliveryDetail({ initialDelivery, drivers, unitName, referenceTi
 
   return (
     <div className="space-y-5">
-      {feedback && <div className="rounded-lg border border-[#a9d7bd] bg-[#edf8f1] px-4 py-3 text-sm text-[#1f6846]" role="status">{feedback} A alteração será descartada ao recarregar.</div>}
+      {feedback && <div className="rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success" role="status">{feedback} A alteração será descartada ao recarregar.</div>}
 
-      <section className="rounded-xl border border-[#dedbd3] bg-white p-4 sm:p-5">
+      <section className="rounded-xl border border-admin-border bg-admin-surface p-4 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-3">
             <StatusBadge tone={deliveryTone(delivery.status)}>{getStatusLabel(DELIVERY_STATUS_LABELS, delivery.status)}</StatusBadge>
-            <span className="text-sm text-[#667085]">Previsão: {formatDateTime(delivery.expectedAt)}</span>
-            {isDelayed(delivery, referenceTime) && <span className="text-sm font-semibold text-[#9f2017]">Atrasada em {formatElapsed(delivery.expectedAt, referenceTime)}</span>}
+            <span className="text-sm text-admin-muted">Previsão: {formatDateTime(delivery.expectedAt)}</span>
+            {isDelayed(delivery, referenceTime) && <span className="text-sm font-semibold text-danger">Atrasada em {formatElapsed(delivery.expectedAt, referenceTime)}</span>}
           </div>
           <div className="flex flex-wrap gap-2">
             {active && <Button onClick={() => setAction("ASSIGN")}>{delivery.driver ? "Trocar entregador" : "Atribuir entregador"}</Button>}
@@ -57,25 +57,25 @@ export function DeliveryDetail({ initialDelivery, drivers, unitName, referenceTi
               <Detail label="Cidade" value={`${delivery.address.city}/${delivery.address.state} · ${delivery.address.postalCode}`} />
               <Detail label="Referência" value={delivery.address.reference ?? "Não informada"} />
             </dl>
-            <div className="mt-5 flex flex-wrap gap-2 border-t border-[#ebe8e1] pt-4">
-              <a className="inline-flex min-h-10 items-center rounded-lg bg-[#242424] px-4 text-sm font-semibold text-white hover:bg-black" href={`tel:${delivery.customerPhone.replace(/\D/g, "")}`}>Ligar para cliente</a>
+            <div className="mt-5 flex flex-wrap gap-2 border-t border-admin-border pt-4">
+              <a className="inline-flex min-h-10 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-hover" href={`tel:${delivery.customerPhone.replace(/\D/g, "")}`}>Ligar para cliente</a>
               <Button disabled>Enviar mensagem · futuro</Button>
             </div>
           </AdminSection>
 
           <AdminSection title="Mapa e rota" description="Integração geográfica ainda não configurada.">
-            <div className="grid min-h-56 place-items-center rounded-lg border border-dashed border-[#b9b5aa] bg-[#f7f6f2] p-6 text-center">
-              <div><p className="font-semibold text-[#343434]">Mapa futuro</p><p className="mt-2 max-w-lg text-sm leading-6 text-[#667085]">Abertura de rota, coordenadas e cálculo de distância dependerão de um provedor de mapas e de endereço validado no servidor.</p><p className="mt-3 text-sm font-medium text-[#475467]">{delivery.address.street}, {delivery.address.number} · {delivery.address.neighborhood}</p></div>
+            <div className="grid min-h-56 place-items-center rounded-lg border border-dashed border-admin-border bg-admin-surface-muted p-6 text-center">
+              <div><p className="font-semibold text-admin-text">Mapa futuro</p><p className="mt-2 max-w-lg text-sm leading-6 text-admin-muted">Abertura de rota, coordenadas e cálculo de distância dependerão de um provedor de mapas e de endereço validado no servidor.</p><p className="mt-3 text-sm font-medium text-admin-muted">{delivery.address.street}, {delivery.address.number} · {delivery.address.neighborhood}</p></div>
             </div>
           </AdminSection>
 
           <AdminSection title="Histórico da entrega" description="Eventos demonstrativos, em ordem decrescente.">
             <ol className="space-y-4">
               {[...delivery.history].reverse().map((entry, index) => (
-                <li key={`${entry.changedAt}-${entry.status}-${index}`} className="relative border-l-2 border-[#dedbd3] pl-5">
-                  <span className="absolute -left-[.42rem] top-1 h-3 w-3 rounded-full border-2 border-white bg-[#d98500]" aria-hidden="true" />
-                  <div className="flex flex-wrap items-center gap-2"><strong className="text-sm text-[#242424]">{getStatusLabel(DELIVERY_STATUS_LABELS, entry.status)}</strong><span className="text-xs text-[#667085]">{formatDateTime(entry.changedAt)}</span></div>
-                  <p className="mt-1 text-sm text-[#667085]">{entry.changedByName}{entry.note ? ` · ${entry.note}` : ""}</p>
+                <li key={`${entry.changedAt}-${entry.status}-${index}`} className="relative border-l-2 border-admin-border pl-5">
+                  <span className="absolute -left-[.42rem] top-1 h-3 w-3 rounded-full border-2 border-admin-surface bg-primary" aria-hidden="true" />
+                  <div className="flex flex-wrap items-center gap-2"><strong className="text-sm text-admin-text">{getStatusLabel(DELIVERY_STATUS_LABELS, entry.status)}</strong><span className="text-xs text-admin-muted">{formatDateTime(entry.changedAt)}</span></div>
+                  <p className="mt-1 text-sm text-admin-muted">{entry.changedByName}{entry.note ? ` · ${entry.note}` : ""}</p>
                 </li>
               ))}
             </ol>
@@ -106,8 +106,8 @@ export function DeliveryDetail({ initialDelivery, drivers, unitName, referenceTi
           </AdminSection>
 
           <AdminSection title="Observações">
-            <p className="text-sm leading-6 text-[#667085]">{delivery.notes ?? "Nenhuma observação operacional."}</p>
-            {delivery.failedReason && <div className="mt-3 rounded-lg border border-[#f0b4af] bg-[#fff1f0] p-3 text-sm text-[#9f2017]"><strong className="block">Motivo da falha</strong>{delivery.failedReason}</div>}
+            <p className="text-sm leading-6 text-admin-muted">{delivery.notes ?? "Nenhuma observação operacional."}</p>
+            {delivery.failedReason && <div className="mt-3 rounded-lg border border-danger/30 bg-danger/10 p-3 text-sm text-danger"><strong className="block">Motivo da falha</strong>{delivery.failedReason}</div>}
           </AdminSection>
         </aside>
       </div>
@@ -118,7 +118,7 @@ export function DeliveryDetail({ initialDelivery, drivers, unitName, referenceTi
 }
 
 function Detail({ label, value }: { readonly label: string; readonly value: string }) {
-  return <div><dt className="text-sm font-medium text-[#667085]">{label}</dt><dd className="mt-1 break-words text-sm font-semibold leading-6 text-[#343434]">{value}</dd></div>;
+  return <div><dt className="text-sm font-medium text-admin-muted">{label}</dt><dd className="mt-1 break-words text-sm font-semibold leading-6 text-admin-text">{value}</dd></div>;
 }
 
 function isDelayed(delivery: Delivery, referenceTime: string) {
@@ -128,6 +128,7 @@ function isDelayed(delivery: Delivery, referenceTime: string) {
 function deliveryTone(status: DeliveryStatus): StatusBadgeTone {
   if (status === "DELIVERED") return "success";
   if (status === "FAILED" || status === "CANCELED") return "danger";
-  if (status === "WAITING_ASSIGNMENT" || status === "OUT_FOR_DELIVERY") return "warning";
-  return status === "ASSIGNED" ? "info" : "neutral";
+  if (status === "WAITING_ASSIGNMENT") return "warning";
+  if (status === "ASSIGNED" || status === "OUT_FOR_DELIVERY") return "info";
+  return "neutral";
 }

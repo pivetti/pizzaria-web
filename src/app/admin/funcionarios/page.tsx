@@ -10,7 +10,7 @@ export default async function EmployeesPage() {
   const unitNames = new Map(units.map((unit) => [unit.id, unit.name]));
   return <AdminPage eyebrow="Empresa" title="Funcionários" description="Equipe, cargos, unidades e situação de acesso. Nenhuma senha é armazenada ou exibida." metrics={[
     { label: "Pessoas cadastradas", value: formatNumber(employees.length) },
-    { label: "Ativos", value: formatNumber(employees.filter((employee) => employee.status === "ACTIVE").length), tone: "success" },
+    { label: "Ativos", value: formatNumber(employees.filter((employee) => employee.status === "ACTIVE").length), tone: "primary" },
     { label: "Convites pendentes", value: formatNumber(employees.filter((employee) => employee.status === "INVITED").length), tone: "warning" },
     { label: "Entregadores", value: formatNumber(employees.filter((employee) => employee.roleCode === "DELIVERY_DRIVER").length) },
   ]}><DemoDataNotice /><ResourceList caption="Equipe cadastrada" searchPlaceholder="Buscar nome, e-mail ou cargo" filterField="status" filterLabel="Todos os status" fields={[

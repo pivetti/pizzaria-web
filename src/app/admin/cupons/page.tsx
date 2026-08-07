@@ -12,7 +12,7 @@ export default async function CouponsPage() {
   const revenue = coupons.reduce((total, coupon) => total + coupon.generatedRevenue, 0);
   return (
     <AdminPage eyebrow="Gestão" title="Cupons e promoções" description="Gerencie regras promocionais, limites de uso, escopo e validade por unidade." metrics={[
-      { label: "Cupons ativos", value: formatNumber(active), tone: "success" },
+      { label: "Cupons ativos", value: formatNumber(active), tone: "primary" },
       { label: "Usos registrados", value: formatNumber(coupons.reduce((sum, coupon) => sum + coupon.usageCount, 0)) },
       { label: "Desconto concedido", value: formatCurrency(discounts), tone: "warning" },
       { label: "Faturamento gerado", value: formatCurrency(revenue), tone: "success" },

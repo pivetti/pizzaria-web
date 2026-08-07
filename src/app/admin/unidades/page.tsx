@@ -9,7 +9,7 @@ export default async function UnitsPage() {
   const units = await adminService.getUnits();
   return <AdminPage eyebrow="Empresa" title="Unidades" description="Estrutura preparada para operar várias lojas com horários, áreas e mesas independentes." metrics={[
     { label: "Unidades cadastradas", value: formatNumber(units.length) },
-    { label: "Unidades ativas", value: formatNumber(units.filter((unit) => unit.active).length), tone: "success" },
+    { label: "Unidades ativas", value: formatNumber(units.filter((unit) => unit.active).length), tone: "primary" },
     { label: "Áreas de entrega", value: formatNumber(units.reduce((sum, unit) => sum + unit.deliveryAreas.length, 0)) },
     { label: "Mesas", value: formatNumber(units.reduce((sum, unit) => sum + unit.tables.length, 0)) },
   ]}><DemoDataNotice /><ResourceList caption="Unidades da Chefia" searchPlaceholder="Buscar unidade, cidade ou CNPJ" filterField="status" filterLabel="Todos os status" fields={[

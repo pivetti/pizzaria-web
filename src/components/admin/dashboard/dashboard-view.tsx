@@ -325,6 +325,40 @@ function tail(data: readonly BarChartDatum[], limit: number) {
   return data.slice(Math.max(data.length - limit, 0));
 }
 
+function getOrderStatusClassName(label: string) {
+  const normalizedLabel = label.toLocaleLowerCase("pt-BR");
+
+  if (normalizedLabel.includes("cancel")) {
+    return "border-danger/30 bg-danger/10 text-danger";
+  }
+
+  if (
+    normalizedLabel.includes("conclu") ||
+    normalizedLabel.includes("pronto") ||
+    normalizedLabel.includes("entreg")
+  ) {
+    return "border-success/30 bg-success/10 text-success";
+  }
+
+  if (
+    normalizedLabel.includes("rota") ||
+    normalizedLabel.includes("saiu") ||
+    normalizedLabel.includes("confirm")
+  ) {
+    return "border-info/30 bg-info/10 text-info";
+  }
+
+  if (
+    normalizedLabel.includes("aguard") ||
+    normalizedLabel.includes("prepar") ||
+    normalizedLabel.includes("pend")
+  ) {
+    return "border-warning/30 bg-warning/10 text-warning";
+  }
+
+  return "border-admin-border bg-admin-surface-muted text-admin-muted";
+}
+
 function RecentOrders({
   orders,
 }: {
@@ -332,7 +366,7 @@ function RecentOrders({
 }) {
   if (orders.length === 0) {
     return (
-      <p className="mt-4 rounded-xl bg-neutral-50 p-6 text-center text-sm text-neutral-600">
+      <p className="mt-4 rounded-xl bg-admin-surface-muted p-6 text-center text-sm text-admin-muted">
         Nenhum pedido encontrado para o período selecionado.
       </p>
     );
@@ -343,7 +377,7 @@ function RecentOrders({
       <div className="mt-4 hidden xl:block">
         <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">Pedidos recentes</caption>
-          <thead className="border-y border-neutral-200 bg-neutral-50 text-xs uppercase tracking-wide text-neutral-600">
+          <thead className="border-y border-admin-border bg-admin-surface-muted text-xs uppercase tracking-wide text-admin-muted">
             <tr>
               <th className="px-3 py-3 font-semibold" scope="col">Pedido</th>
               <th className="px-3 py-3 font-semibold" scope="col">Data e hora</th>
@@ -357,34 +391,34 @@ function RecentOrders({
               <th className="px-3 py-3 text-right font-semibold" scope="col">Ação</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-100">
+          <tbody className="divide-y divide-admin-border">
             {orders.map((order) => (
-              <tr key={order.id} className="align-middle hover:bg-neutral-50/70">
-                <th className="px-3 py-3 font-bold text-neutral-950" scope="row">
+              <tr key={order.id} className="align-middle hover:bg-admin-surface-muted/70">
+                <th className="px-3 py-3 font-bold text-admin-text" scope="row">
                   {order.number}
                 </th>
-                <td className="px-3 py-3 text-neutral-600">
+                <td className="px-3 py-3 text-admin-muted">
                   <time dateTime={order.createdAt}>{order.createdAtLabel}</time>
                 </td>
-                <td className="px-3 py-3 font-medium text-neutral-800">{order.customerName}</td>
-                <td className="px-3 py-3 text-neutral-600">{order.fulfillmentTypeLabel}</td>
+                <td className="px-3 py-3 font-medium text-admin-text">{order.customerName}</td>
+                <td className="px-3 py-3 text-admin-muted">{order.fulfillmentTypeLabel}</td>
                 <td className="px-3 py-3">
-                  <span className="inline-flex rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-800">
+                  <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${getOrderStatusClassName(order.statusLabel)}`}>
                     {order.statusLabel}
                   </span>
                 </td>
-                <td className="px-3 py-3 text-right tabular-nums text-neutral-600">
+                <td className="px-3 py-3 text-right tabular-nums text-admin-muted">
                   {new Intl.NumberFormat("pt-BR").format(order.itemCount)}
                 </td>
-                <td className="px-3 py-3 text-right font-semibold tabular-nums text-neutral-950">
+                <td className="px-3 py-3 text-right font-semibold tabular-nums text-admin-text">
                   {formatCurrency(order.total)}
                 </td>
-                <td className="px-3 py-3 text-neutral-600">{order.paymentMethodLabel}</td>
-                <td className="px-3 py-3 text-neutral-600">{order.originLabel}</td>
+                <td className="px-3 py-3 text-admin-muted">{order.paymentMethodLabel}</td>
+                <td className="px-3 py-3 text-admin-muted">{order.originLabel}</td>
                 <td className="px-3 py-3 text-right">
                   <Link
                     href={order.href ?? `/admin/pedidos/${encodeURIComponent(order.id)}`}
-                    className="inline-flex min-h-11 items-center font-semibold text-neutral-900 underline decoration-amber-500 decoration-2 underline-offset-4"
+                    className="inline-flex min-h-11 items-center font-semibold text-primary underline decoration-primary decoration-2 underline-offset-4 hover:text-primary-hover"
                   >
                     Visualizar
                     <span className="sr-only"> pedido {order.number}</span>
@@ -398,47 +432,47 @@ function RecentOrders({
 
       <ul className="mt-4 space-y-3 xl:hidden">
         {orders.map((order) => (
-          <li key={order.id} className="rounded-xl border border-neutral-200 p-4">
+          <li key={order.id} className="rounded-xl border border-admin-border bg-admin-surface-muted p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="font-bold text-neutral-950">Pedido {order.number}</p>
-                <time className="text-xs text-neutral-500" dateTime={order.createdAt}>
+                <p className="font-bold text-admin-text">Pedido {order.number}</p>
+                <time className="text-xs text-admin-muted" dateTime={order.createdAt}>
                   {order.createdAtLabel}
                 </time>
               </div>
-              <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-800">
+              <span className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${getOrderStatusClassName(order.statusLabel)}`}>
                 {order.statusLabel}
               </span>
             </div>
             <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
               <div>
-                <dt className="text-xs text-neutral-500">Cliente</dt>
-                <dd className="mt-0.5 font-medium text-neutral-800">{order.customerName}</dd>
+                <dt className="text-xs text-admin-muted">Cliente</dt>
+                <dd className="mt-0.5 font-medium text-admin-text">{order.customerName}</dd>
               </div>
               <div>
-                <dt className="text-xs text-neutral-500">Recebimento</dt>
-                <dd className="mt-0.5 text-neutral-700">{order.fulfillmentTypeLabel}</dd>
+                <dt className="text-xs text-admin-muted">Recebimento</dt>
+                <dd className="mt-0.5 text-admin-muted">{order.fulfillmentTypeLabel}</dd>
               </div>
               <div>
-                <dt className="text-xs text-neutral-500">Itens</dt>
-                <dd className="mt-0.5 text-neutral-700">{order.itemCount}</dd>
+                <dt className="text-xs text-admin-muted">Itens</dt>
+                <dd className="mt-0.5 text-admin-muted">{order.itemCount}</dd>
               </div>
               <div>
-                <dt className="text-xs text-neutral-500">Total</dt>
-                <dd className="mt-0.5 font-bold text-neutral-950">{formatCurrency(order.total)}</dd>
+                <dt className="text-xs text-admin-muted">Total</dt>
+                <dd className="mt-0.5 font-bold text-admin-text">{formatCurrency(order.total)}</dd>
               </div>
               <div>
-                <dt className="text-xs text-neutral-500">Pagamento</dt>
-                <dd className="mt-0.5 text-neutral-700">{order.paymentMethodLabel}</dd>
+                <dt className="text-xs text-admin-muted">Pagamento</dt>
+                <dd className="mt-0.5 text-admin-muted">{order.paymentMethodLabel}</dd>
               </div>
               <div>
-                <dt className="text-xs text-neutral-500">Origem</dt>
-                <dd className="mt-0.5 text-neutral-700">{order.originLabel}</dd>
+                <dt className="text-xs text-admin-muted">Origem</dt>
+                <dd className="mt-0.5 text-admin-muted">{order.originLabel}</dd>
               </div>
             </dl>
             <Link
               href={order.href ?? `/admin/pedidos/${encodeURIComponent(order.id)}`}
-              className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-neutral-300 px-4 text-sm font-semibold text-neutral-900"
+              className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-admin-border bg-admin-surface-elevated px-4 text-sm font-semibold text-admin-text hover:border-primary/50 hover:text-primary"
             >
               Visualizar pedido
               <span className="sr-only"> {order.number}</span>
@@ -548,44 +582,44 @@ export function DashboardView({
   );
 
   return (
-    <div className="min-w-0 space-y-8" aria-busy={isPending}>
+    <div className="mx-auto min-w-0 w-full max-w-[1600px] space-y-8" aria-busy={isPending}>
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-700">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
             Dashboard administrativo
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-admin-text sm:text-4xl">
             {title}
           </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-neutral-600 sm:text-base">
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-admin-muted sm:text-base">
             {description}
           </p>
         </div>
         {lastUpdatedLabel ? (
-          <p className="rounded-full border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-600">
+          <p className="rounded-full border border-admin-border bg-admin-surface px-3 py-2 text-xs text-admin-muted">
             Atualizado {lastUpdatedLabel}
           </p>
         ) : null}
       </header>
 
       <section
-        className="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5"
+        className="rounded-2xl border border-admin-border bg-admin-surface p-4 sm:p-5"
         aria-labelledby="dashboard-filters-heading"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="dashboard-filters-heading" className="font-bold text-neutral-950">
+          <h2 id="dashboard-filters-heading" className="font-bold text-admin-text">
             Filtros do dashboard
           </h2>
-          <p className="min-h-5 text-xs text-neutral-500" aria-live="polite">
+          <p className="min-h-5 text-xs text-admin-muted" aria-live="polite">
             {isPending ? "Atualizando indicadores…" : "Indicadores atualizados"}
           </p>
         </div>
 
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <label className="grid gap-1.5 text-sm font-semibold text-neutral-800">
+          <label className="grid gap-1.5 text-sm font-semibold text-admin-text">
             Período
             <select
-              className="min-h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 font-normal outline-none focus:border-amber-600"
+              className="min-h-11 w-full rounded-xl border border-admin-border bg-admin-surface-elevated px-3 font-normal text-admin-text outline-none focus:border-primary"
               value={period}
               onChange={(event) =>
                 handlePeriodChange(event.currentTarget.value as DashboardPeriod)
@@ -600,10 +634,10 @@ export function DashboardView({
             </select>
           </label>
 
-          <label className="grid gap-1.5 text-sm font-semibold text-neutral-800">
+          <label className="grid gap-1.5 text-sm font-semibold text-admin-text">
             Unidade
             <select
-              className="min-h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 font-normal outline-none focus:border-amber-600"
+              className="min-h-11 w-full rounded-xl border border-admin-border bg-admin-surface-elevated px-3 font-normal text-admin-text outline-none focus:border-primary"
               value={unitId}
               onChange={(event) => handleUnitChange(event.currentTarget.value)}
               disabled={isPending}
@@ -620,18 +654,18 @@ export function DashboardView({
 
         {period === "custom" ? (
           <form
-            className="mt-4 rounded-xl border border-neutral-200 bg-neutral-50 p-4"
+            className="mt-4 rounded-xl border border-admin-border bg-admin-surface-muted p-4"
             onSubmit={handleCustomPeriodSubmit}
           >
             <fieldset>
-              <legend className="text-sm font-bold text-neutral-900">
+              <legend className="text-sm font-bold text-admin-text">
                 Período personalizado
               </legend>
               <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-                <label className="grid gap-1.5 text-sm font-medium text-neutral-700">
+                <label className="grid gap-1.5 text-sm font-medium text-admin-muted">
                   Data inicial
                   <input
-                    className="min-h-11 rounded-xl border border-neutral-300 bg-white px-3 outline-none focus:border-amber-600"
+                    className="min-h-11 rounded-xl border border-admin-border bg-admin-surface-elevated px-3 text-admin-text outline-none focus:border-primary"
                     type="date"
                     value={startDate}
                     max={endDate || undefined}
@@ -642,10 +676,10 @@ export function DashboardView({
                     aria-invalid={dateError ? true : undefined}
                   />
                 </label>
-                <label className="grid gap-1.5 text-sm font-medium text-neutral-700">
+                <label className="grid gap-1.5 text-sm font-medium text-admin-muted">
                   Data final
                   <input
-                    className="min-h-11 rounded-xl border border-neutral-300 bg-white px-3 outline-none focus:border-amber-600"
+                    className="min-h-11 rounded-xl border border-admin-border bg-admin-surface-elevated px-3 text-admin-text outline-none focus:border-primary"
                     type="date"
                     value={endDate}
                     min={startDate || undefined}
@@ -657,7 +691,7 @@ export function DashboardView({
                   />
                 </label>
                 <button
-                  className="min-h-11 rounded-xl bg-neutral-950 px-5 text-sm font-bold text-white hover:bg-neutral-800 disabled:opacity-60"
+                  className="min-h-11 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary-hover disabled:opacity-60"
                   type="submit"
                   disabled={isPending}
                 >
@@ -665,7 +699,7 @@ export function DashboardView({
                 </button>
               </div>
               {dateError ? (
-                <p className="mt-2 text-sm font-medium text-red-700" role="alert">
+                <p className="mt-2 text-sm font-medium text-danger" role="alert">
                   {dateError}
                 </p>
               ) : null}
@@ -676,10 +710,10 @@ export function DashboardView({
 
       <section aria-labelledby="dashboard-metrics-heading">
         <div>
-          <h2 id="dashboard-metrics-heading" className="text-lg font-bold text-neutral-950">
+          <h2 id="dashboard-metrics-heading" className="text-lg font-bold text-admin-text">
             Indicadores principais
           </h2>
-          <p className="mt-1 text-sm leading-6 text-neutral-600">
+          <p className="mt-1 text-sm leading-6 text-admin-muted">
             Comparação com o período imediatamente anterior.
           </p>
         </div>
@@ -706,10 +740,10 @@ export function DashboardView({
 
       <section aria-labelledby="dashboard-charts-heading">
         <div>
-          <h2 id="dashboard-charts-heading" className="text-lg font-bold text-neutral-950">
+          <h2 id="dashboard-charts-heading" className="text-lg font-bold text-admin-text">
             Desempenho do período
           </h2>
-          <p className="mt-1 text-sm leading-6 text-neutral-600">
+          <p className="mt-1 text-sm leading-6 text-admin-muted">
             Leituras resumidas de vendas, pedidos, produtos e clientes.
           </p>
         </div>
@@ -729,7 +763,7 @@ export function DashboardView({
             title="Pedidos por horário"
             description="Faixas de horário com maior volume de pedidos."
             data={head(charts.ordersByHour, 8)}
-            color="#2563eb"
+            color="var(--admin-chart-secondary)"
           />
           <DonutChart
             title="Formas de pagamento"
@@ -745,26 +779,26 @@ export function DashboardView({
             title="Produtos mais vendidos"
             description="Produtos com maior quantidade vendida."
             data={head(charts.topProducts, 7)}
-            color="#16a34a"
+            color="var(--admin-chart-primary)"
           />
           <AccessibleBarChart
             title="Categorias mais vendidas"
             description="Volume de itens vendidos em cada categoria."
             data={head(charts.topCategories, 7)}
-            color="#a16207"
+            color="var(--admin-chart-tertiary)"
           />
           <AccessibleBarChart
             title="Cancelamentos por motivo"
             description="Motivos informados nos pedidos cancelados."
             data={head(charts.cancellationsByReason, 7)}
-            color="#dc2626"
+            color="var(--danger)"
           />
           <AccessibleBarChart
             title="Vendas por unidade"
             description="Receita bruta comparada entre unidades."
             data={head(charts.salesByUnit, 7)}
             valueFormat="currency"
-            color="#171717"
+            color="var(--admin-chart-secondary)"
           />
           <DonutChart
             title="Clientes novos x recorrentes"
@@ -781,21 +815,21 @@ export function DashboardView({
         />
 
         <section
-          className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-5"
+          className="min-w-0 rounded-2xl border border-admin-border bg-admin-surface p-5"
           aria-labelledby="recent-orders-heading"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 id="recent-orders-heading" className="text-lg font-bold text-neutral-950">
+              <h2 id="recent-orders-heading" className="text-lg font-bold text-admin-text">
                 Pedidos recentes
               </h2>
-              <p className="mt-1 text-sm leading-6 text-neutral-600">
+              <p className="mt-1 text-sm leading-6 text-admin-muted">
                 Últimos pedidos do período e da unidade selecionados.
               </p>
             </div>
             <Link
               href="/admin/pedidos"
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-neutral-700 hover:text-neutral-950"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-admin-muted hover:text-primary"
             >
               Ver todos os pedidos
             </Link>

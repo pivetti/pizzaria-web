@@ -1,4 +1,61 @@
 import Link from "next/link";
 import { navigation, site } from "@/data/site";
+import { WHATSAPP_URL } from "@/lib/constants";
 import { Container } from "@/components/ui/container";
-export function Footer() { return <footer className="bg-dark py-14 text-white"><Container><div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-[1.2fr_1fr_1fr]"><div><p className="font-serif text-3xl font-bold">CHEFIA</p><p className="mt-2 text-sm tracking-[.16em] text-primary">PIZZARIA & DELIVERY</p><p className="mt-4 text-white/55">O sabor que manda.</p></div><div><p className="mb-4 font-bold">Navegue</p><nav className="grid grid-cols-2 gap-3 text-sm text-white/65">{navigation.map(i => <Link href={i.href} key={i.href}>{i.label}</Link>)}</nav></div><div><p className="mb-4 font-bold">Fale com a Chefia</p><p className="text-white/65">WhatsApp: {site.phone}</p><p className="mt-2 text-white/65">Instagram: {site.instagram}</p></div></div><div className="flex flex-col gap-3 pt-7 text-xs text-white/45 sm:flex-row sm:justify-between"><p>© {new Date().getFullYear()} Chefia Pizzaria. Todos os direitos reservados.</p><span>Política de privacidade (em breve)</span></div></Container></footer>; }
+import { SiteLogo } from "./site-logo";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-brand-border bg-brand-black py-14 text-brand-text">
+      <Container>
+        <div className="grid gap-10 border-b border-brand-border pb-10 md:grid-cols-[1.2fr_1fr_1fr]">
+          <div>
+            <SiteLogo inverted />
+            <p className="mt-5 max-w-xs text-sm leading-6 text-brand-text/65">{site.slogan}</p>
+          </div>
+          <div>
+            <p className="mb-4 font-bold">Navegue</p>
+            <nav className="grid grid-cols-2 gap-1" aria-label="Navegação do rodapé">
+              {navigation.map((item) => (
+                <Link
+                  href={item.href}
+                  key={item.href}
+                  className="inline-flex min-h-11 items-center text-sm text-brand-text/70 transition-colors hover:text-primary"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+          <div>
+            <p className="mb-4 font-bold">Fale com a Chefia</p>
+            <a
+              className="inline-flex min-h-11 items-center text-brand-text/70 transition-colors hover:text-primary"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp: {site.phone}
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
+            {site.instagram ? (
+              <a
+                className="flex min-h-11 items-center text-brand-text/70 transition-colors hover:text-primary"
+                href={site.instagram.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {site.instagram.label}
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+            ) : null}
+          </div>
+        </div>
+        <div className="flex flex-col gap-3 pt-7 text-xs text-brand-text/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Chefia Pizzaria. Todos os direitos reservados.</p>
+          <p>Política de privacidade e termos em preparação.</p>
+        </div>
+      </Container>
+    </footer>
+  );
+}

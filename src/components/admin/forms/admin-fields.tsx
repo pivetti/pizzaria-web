@@ -15,13 +15,13 @@ function FieldShell({ label, htmlFor, hint, error, required, children }: FieldSh
   const descriptionId = hint || error ? `${htmlFor}-description` : undefined;
   return (
     <div className="min-w-0">
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-[#343434]">
-        {label}{required && <span className="ml-1 text-[#b42318]" aria-hidden="true">*</span>}
+      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-admin-text">
+        {label}{required && <span className="ml-1 text-danger" aria-hidden="true">*</span>}
         {required && <span className="sr-only"> (obrigatório)</span>}
       </label>
       {children}
       {(error || hint) && (
-        <p id={descriptionId} className={`mt-1.5 text-xs ${error ? "font-medium text-[#b42318]" : "text-[#667085]"}`}>
+        <p id={descriptionId} className={`mt-1.5 text-xs ${error ? "font-medium text-danger" : "text-admin-muted"}`}>
           {error ?? hint}
         </p>
       )}
@@ -50,7 +50,7 @@ export const AdminInput = forwardRef<HTMLInputElement, AdminInputProps>(function
         required={required}
         aria-invalid={Boolean(error)}
         aria-describedby={hint || error ? `${fieldId}-description` : undefined}
-        className={`min-h-11 w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none placeholder:text-[#98a2b3] focus:ring-2 ${error ? "border-[#f0a29b] focus:border-[#b42318] focus:ring-[#b42318]/15" : "border-[#cbc8c0] focus:border-[#d98500] focus:ring-[#f5a000]/25"} ${className}`}
+        className={`min-h-11 w-full rounded-lg border bg-admin-surface-elevated px-3 py-2 text-sm text-admin-text outline-none placeholder:text-admin-muted focus:ring-2 disabled:bg-admin-surface-muted disabled:text-admin-muted ${error ? "border-danger/60 focus:border-danger focus:ring-danger/20" : "border-admin-border focus:border-primary focus:ring-primary/25"} ${className}`}
       />
     </FieldShell>
   );
@@ -74,7 +74,7 @@ export function AdminSelect({ label, hint, error, id, required, className = "", 
         required={required}
         aria-invalid={Boolean(error)}
         aria-describedby={hint || error ? `${fieldId}-description` : undefined}
-        className={`min-h-11 w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25 ${error ? "border-[#f0a29b]" : "border-[#cbc8c0]"} ${className}`}
+        className={`min-h-11 w-full rounded-lg border bg-admin-surface-elevated px-3 py-2 text-sm text-admin-text outline-none focus:ring-2 disabled:bg-admin-surface-muted disabled:text-admin-muted ${error ? "border-danger/60 focus:border-danger focus:ring-danger/20" : "border-admin-border focus:border-primary focus:ring-primary/25"} ${className}`}
       >
         {children}
       </select>
@@ -99,7 +99,7 @@ export function AdminTextarea({ label, hint, error, id, required, className = ""
         required={required}
         aria-invalid={Boolean(error)}
         aria-describedby={hint || error ? `${fieldId}-description` : undefined}
-        className={`min-h-28 w-full resize-y rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-[#d98500] focus:ring-2 focus:ring-[#f5a000]/25 ${error ? "border-[#f0a29b]" : "border-[#cbc8c0]"} ${className}`}
+        className={`min-h-28 w-full resize-y rounded-lg border bg-admin-surface-elevated px-3 py-2 text-sm text-admin-text outline-none placeholder:text-admin-muted focus:ring-2 disabled:bg-admin-surface-muted disabled:text-admin-muted ${error ? "border-danger/60 focus:border-danger focus:ring-danger/20" : "border-admin-border focus:border-primary focus:ring-primary/25"} ${className}`}
       />
     </FieldShell>
   );
@@ -115,13 +115,13 @@ type AdminToggleProps = {
 
 export function AdminToggle({ label, description, checked, onChange, disabled = false }: AdminToggleProps) {
   return (
-    <label className={`flex min-h-14 items-center justify-between gap-4 rounded-lg border border-[#dedbd3] bg-white px-4 py-3 ${disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer"}`}>
+    <label className={`flex min-h-14 items-center justify-between gap-4 rounded-lg border border-admin-border bg-admin-surface-elevated px-4 py-3 ${disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer"}`}>
       <span className="min-w-0">
-        <span className="block text-sm font-semibold text-[#343434]">{label}</span>
-        {description && <span className="mt-0.5 block text-xs leading-5 text-[#667085]">{description}</span>}
+        <span className="block text-sm font-semibold text-admin-text">{label}</span>
+        {description && <span className="mt-0.5 block text-xs leading-5 text-admin-muted">{description}</span>}
       </span>
       <input type="checkbox" className="peer sr-only" checked={checked} onChange={(event) => onChange(event.target.checked)} disabled={disabled} />
-      <span aria-hidden="true" className="relative h-6 w-11 shrink-0 rounded-full bg-[#bbb8b0] transition-colors peer-checked:bg-[#26734d] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#d98500] after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5" />
+      <span aria-hidden="true" className="relative h-6 w-11 shrink-0 rounded-full bg-admin-muted transition-colors peer-checked:bg-primary peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-admin-bg after:shadow-sm after:transition-transform peer-checked:after:translate-x-5" />
     </label>
   );
 }
@@ -129,4 +129,3 @@ export function AdminToggle({ label, description, checked, onChange, disabled = 
 function slugify(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
-
