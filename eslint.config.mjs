@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "coverage/**",
+    "playwright-report/**",
+    "test-results/**",
+    // Agent skills and local Codex metadata are tooling inputs, not app source.
+    ".agents/**",
+    ".codex/**",
   ]),
 ]);
 

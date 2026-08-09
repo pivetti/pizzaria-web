@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { site } from "@/data/site";
 
 export function FinalCtaSection() {
   return (
@@ -10,17 +11,20 @@ export function FinalCtaSection() {
           className="pointer-events-none absolute -right-32 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full border-[3rem] border-foreground/[0.08]"
         />
         <div className="relative z-10 lg:col-span-9">
-          <p className="eyebrow !text-foreground">A Chefia está chamando</p>
+          <p className="eyebrow !text-foreground">Comece por aqui</p>
           <h2 id="home-final-cta-title" className="section-title mt-3 max-w-3xl">
-            Seu próximo pedido já tem chefe.
+            Consulte o cardápio ou fale com a Chefia.
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-foreground/75">
-            Monte seu pedido em poucos passos e escolha entre delivery ou retirada.
+            Veja o que já foi publicado ou converse com a equipe pelo WhatsApp {site.phone}.
           </p>
         </div>
-        <div className="relative z-10 lg:col-span-3 lg:justify-self-end">
-          <Button href="/pedido" variant="dark" size="lg">
-            Pedir agora
+        <div className="relative z-10 flex flex-col gap-3 sm:flex-row lg:col-span-3 lg:flex-col lg:justify-self-end">
+          <Button href="/cardapio" variant="dark" size="lg">
+            Ver cardápio
+          </Button>
+          <Button href={site.whatsappUrl} external variant="outline" size="lg">
+            Abrir WhatsApp
           </Button>
         </div>
       </Container>

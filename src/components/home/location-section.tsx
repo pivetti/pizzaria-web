@@ -11,8 +11,8 @@ export function LocationSection() {
         <SectionHeading
           id="home-location-title"
           eyebrow="Onde estamos"
-          title="Localização e horários"
-          description="Confira as informações oficiais antes de visitar a Chefia."
+          title={site.hours ? "Localização e horários" : "Onde encontrar a Chefia"}
+          description="Consulte o endereço confirmado e trace sua rota até a Chefia Pizzaria."
         />
         <div className="mt-10 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
           <dl className="card space-y-6 bg-background p-7">
@@ -29,23 +29,26 @@ export function LocationSection() {
               </div>
             ) : null}
           </dl>
-          <div className="grid min-h-64 place-items-center rounded-2xl border border-brand-border bg-brand-surface p-8 text-center text-brand-text">
-            {site.mapUrl ? (
-              <a
-                className="btn btn-primary"
-                href={site.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Abrir no mapa
-                <span className="sr-only"> (abre em nova aba)</span>
-              </a>
-            ) : (
-              <p className="max-w-sm text-sm leading-6 text-brand-text/65">
-                O link oficial do mapa será publicado após a confirmação da localização.
-              </p>
-            )}
-          </div>
+          {site.mapUrl ? (
+            <div className="grid min-h-64 place-items-center rounded-2xl border border-brand-border bg-brand-surface p-8 text-center text-brand-text">
+              <div>
+                <p className="eyebrow !text-primary">Google Maps</p>
+                <h3 className="mt-3 font-serif text-3xl font-black">Trace sua rota</h3>
+                <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-brand-text/70">
+                  Abra o endereço da Chefia no mapa para consultar o melhor caminho.
+                </p>
+                <a
+                  className="btn btn-primary mt-6"
+                  href={site.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Como chegar
+                  <span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              </div>
+            </div>
+          ) : null}
         </div>
       </Container>
     </section>

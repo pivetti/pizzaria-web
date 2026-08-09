@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { menuCategories } from "@/data/site";
+import { menuCategories, publishedMenuProducts } from "@/features/order/data/menu";
 
 const categoryLayout = [
   "lg:col-span-7 lg:min-h-[22rem]",
@@ -18,26 +18,30 @@ export function CategorySection() {
           <div className="lg:col-span-8">
             <SectionHeading
               id="home-categories-title"
-              eyebrow="Escolha por categoria"
-              title="Tem espaço para todo tipo de fome."
-              description="Comece pelas pizzas, esfihas, combos ou bebidas e encontre o que faz sentido para o seu pedido."
+              eyebrow="Categorias do cardápio"
+              title="Pizzas, esfihas, combos e bebidas."
+              description="As categorias já estão organizadas. Produtos e preços aparecem somente depois de confirmados pela Chefia."
             />
           </div>
           <p className="hidden border-t border-border-strong pt-4 text-right text-xs font-black tracking-[0.18em] text-muted lg:col-span-4 lg:block">
-            CARDÁPIO / 04 CATEGORIAS
+            CARDÁPIO / {String(menuCategories.length).padStart(2, "0")} CATEGORIAS
           </p>
         </div>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-12">
-          {menuCategories.map((category, index) => (
-            <Link
-              key={category.slug}
-              href={category.href}
+          {menuCategories.map((category, index) => {
+            const productCount = publishedMenuProducts.filter(
+              (product) => product.categoryId === category.id,
+            ).length;
+
+            return <Link
+              key={category.id}
+              href={productCount > 0 ? `/cardapio#${category.id}` : "/cardapio"}
               className={[
                 "group relative isolate flex min-h-64 flex-col overflow-hidden border border-border-strong bg-surface p-6 transition-[background-color,color,border-color] duration-200 hover:border-brand-black hover:bg-brand-black hover:text-brand-text focus-visible:border-brand-black sm:p-8",
                 categoryLayout[index],
               ].join(" ")}
-              aria-label={`Ver ${category.name.toLocaleLowerCase("pt-BR")} no cardápio`}
+              aria-label={`Consultar ${category.name.toLocaleLowerCase("pt-BR")} no cardápio`}
             >
               <span
                 aria-hidden="true"
@@ -52,22 +56,27 @@ export function CategorySection() {
 
               <div className="relative z-10 flex h-full flex-1 flex-col">
                 <span className="text-xs font-black tracking-[0.2em] text-primary-strong group-hover:text-primary">
-                  {String(index + 1).padStart(2, "0")} / {category.slug.toUpperCase()}
+                  {String(index + 1).padStart(2, "0")} / {category.id.toUpperCase()}
                 </span>
                 <h3 className="mt-8 max-w-[9ch] font-display text-[clamp(3rem,7vw,5.5rem)] leading-[0.82] tracking-[-0.025em]">
                   {category.name}
                 </h3>
                 <p className="mt-5 max-w-md text-sm leading-6 text-muted transition-colors duration-200 group-hover:text-brand-text/70 sm:text-base sm:leading-7">
-                  {category.description}
+                  {categoryAvailabilityLabel(productCount)}
                 </p>
                 <span className="mt-auto inline-flex min-h-11 items-end pt-8 text-sm font-black text-foreground transition-colors duration-200 group-hover:text-primary">
-                  Ver cardápio →
+                  Consultar categoria →
                 </span>
               </div>
-            </Link>
-          ))}
+            </Link>;
+          })}
         </div>
       </Container>
     </section>
   );
+}
+
+function categoryAvailabilityLabel(count: number) {
+  if (count === 0) return "Nenhum produto foi publicado nesta categoria ainda.";
+  return `${count} ${count === 1 ? "produto disponível" : "produtos disponíveis"}.`;
 }

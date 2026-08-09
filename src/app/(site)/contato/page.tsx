@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { InnerPage } from "@/components/layout/inner-page";
 import { Button } from "@/components/ui/button";
 import { site } from "@/data/site";
+import { publicPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: "Contato",
-  description: "Fale com a Chefia Pizzaria pelo WhatsApp.",
-};
+  description: "Fale com a Chefia Pizzaria pelo WhatsApp e encontre o endereço em Clevelândia - PR.",
+  path: "/contato",
+});
 
 export default function ContactPage() {
   return (
@@ -30,20 +31,29 @@ export default function ContactPage() {
         </div>
 
         {site.address || site.hours ? (
-          <dl className="card space-y-6 bg-surface-muted p-7">
-            {site.address ? (
-              <div>
-                <dt className="font-bold">Endereço</dt>
-                <dd className="mt-1 text-muted">{site.address}</dd>
+          <div className="card bg-surface-muted p-7">
+            <dl className="space-y-6">
+              {site.address ? (
+                <div>
+                  <dt className="font-bold">Endereço</dt>
+                  <dd className="mt-1 leading-7 text-muted">{site.address}</dd>
+                </div>
+              ) : null}
+              {site.hours ? (
+                <div>
+                  <dt className="font-bold">Horários</dt>
+                  <dd className="mt-1 text-muted">{site.hours}</dd>
+                </div>
+              ) : null}
+            </dl>
+            {site.mapUrl ? (
+              <div className="mt-7">
+                <Button href={site.mapUrl} external variant="outline">
+                  Como chegar
+                </Button>
               </div>
             ) : null}
-            {site.hours ? (
-              <div>
-                <dt className="font-bold">Horários</dt>
-                <dd className="mt-1 text-muted">{site.hours}</dd>
-              </div>
-            ) : null}
-          </dl>
+          </div>
         ) : null}
       </div>
     </InnerPage>

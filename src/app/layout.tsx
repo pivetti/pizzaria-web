@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
+import { canonicalMetadata, getConfiguredSiteUrl } from "@/lib/metadata";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,24 +14,26 @@ const display = Barlow_Condensed({
   weight: "800",
 });
 
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const metadataBase = configuredSiteUrl ? new URL(configuredSiteUrl) : undefined;
+const metadataBase = getConfiguredSiteUrl() ?? undefined;
 const socialImage = metadataBase ? new URL("/og.png", metadataBase).toString() : undefined;
 
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: "Chefia Pizzaria | Pizzas, Esfihas e Delivery",
+    default: "Chefia Pizzaria | Pizzas e Esfihas em Clevelândia - PR",
     template: "%s | Chefia Pizzaria",
   },
   description:
-    "Pizzas e esfihas preparadas com cuidado. Monte seu pedido na Chefia Pizzaria e escolha entre delivery ou retirada.",
+    "Conheça a Chefia Pizzaria em Clevelândia - PR, consulte o cardápio disponível, encontre o endereço e fale com a equipe pelo WhatsApp.",
+  ...canonicalMetadata("/"),
   openGraph: {
-    title: "Chefia Pizzaria | Pizzas, Esfihas e Delivery",
+    title: "Chefia Pizzaria | Pizzas e Esfihas em Clevelândia - PR",
     description:
-      "Pizzas e esfihas preparadas com cuidado. Monte seu pedido e escolha entre delivery ou retirada.",
+      "Conheça a Chefia Pizzaria em Clevelândia - PR, encontre o endereço e fale com a equipe pelo WhatsApp.",
     type: "website",
     locale: "pt_BR",
+    siteName: "Chefia Pizzaria",
+    ...(metadataBase ? { url: metadataBase } : {}),
     ...(socialImage
       ? {
           images: [
@@ -46,8 +49,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chefia Pizzaria | Pizzas, Esfihas e Delivery",
-    description: "Pizzas e esfihas preparadas com cuidado. Delivery ou retirada.",
+    title: "Chefia Pizzaria | Pizzas e Esfihas em Clevelândia - PR",
+    description: "Conheça a Chefia Pizzaria em Clevelândia - PR e fale com a equipe pelo WhatsApp.",
     ...(socialImage ? { images: [socialImage] } : {}),
   },
 };

@@ -1,4 +1,8 @@
-import type { Metadata } from "next";
 import { OrderFlow } from "@/features/order/components/order-flow";
-export const metadata: Metadata = { title: "Fazer pedido", description: "Monte seu pedido na Chefia Pizzaria." };
+import { publicPageMetadata } from "@/lib/metadata";
+export const metadata = publicPageMetadata({
+  title: "Montar pedido",
+  description: "Consulte o cardápio confirmado e monte uma solicitação para enviar à Chefia pelo WhatsApp.",
+  path: "/pedido",
+});
 export default function OrderPage() { return <OrderFlow />; }

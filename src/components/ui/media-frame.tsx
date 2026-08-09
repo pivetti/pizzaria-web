@@ -42,7 +42,7 @@ export function MediaFrame({
                   CHEFIA
                 </strong>
                 <span className="mt-3 text-[0.64rem] font-black tracking-[0.2em] text-primary">
-                  PIZZARIA &amp; DELIVERY
+                  PIZZARIA
                 </span>
               </>
             ) : (

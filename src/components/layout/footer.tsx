@@ -51,9 +51,16 @@ export function Footer() {
             ) : null}
           </div>
         </div>
-        <div className="flex flex-col gap-3 pt-7 text-xs text-brand-text/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 pt-5 text-xs text-brand-text/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Chefia Pizzaria. Todos os direitos reservados.</p>
-          <p>Política de privacidade e termos em preparação.</p>
+          <nav className="flex flex-wrap gap-x-5" aria-label="Informações legais">
+            <Link className="inline-flex min-h-11 items-center transition-colors hover:text-primary" href="/privacidade">
+              Privacidade
+            </Link>
+            <Link className="inline-flex min-h-11 items-center transition-colors hover:text-primary" href="/termos">
+              Termos de uso
+            </Link>
+          </nav>
         </div>
       </Container>
     </footer>

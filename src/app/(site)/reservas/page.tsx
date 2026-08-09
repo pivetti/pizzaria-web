@@ -1,27 +1,26 @@
-import type { Metadata } from "next";
 import { InnerPage } from "@/components/layout/inner-page";
-import { Button } from "@/components/ui/button";
-import { site } from "@/data/site";
+import { publicPageMetadata } from "@/lib/metadata";
+import { ReservationForm } from "./reservation-form";
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: "Reservas",
-  description: "Informações sobre reservas na Chefia Pizzaria.",
-};
+  description: "Solicite uma reserva na Chefia Pizzaria pelo WhatsApp e aguarde a confirmação da equipe.",
+  path: "/reservas",
+});
 
 export default function ReservationsPage() {
   return (
     <InnerPage
       eyebrow="Planeje seu momento"
-      title="Reservas"
-      intro="O sistema de reservas da Chefia está em desenvolvimento. Regras, disponibilidade e confirmação serão publicados em uma próxima etapa."
+      title="Solicite uma reserva"
+      intro="Preencha os dados para preparar uma mensagem no WhatsApp. A reserva só estará confirmada depois do retorno da equipe da Chefia."
     >
-      <div className="card max-w-2xl bg-background p-7">
-        <p className="eyebrow">Canal de contato</p>
-        <h2 className="mt-3 font-serif text-2xl font-black">Precisa falar conosco?</h2>
-        <p className="my-5 leading-7 text-muted">Enquanto isso, entre em contato diretamente pelo WhatsApp.</p>
-        <Button href={site.whatsappUrl} external>
-          Contato pelo WhatsApp
-        </Button>
+      <div className="max-w-3xl">
+        <div className="mb-7">
+          <p className="eyebrow">Solicitação pelo WhatsApp</p>
+          <h2 className="mt-3 font-serif text-3xl font-black">Informe os dados da reserva</h2>
+        </div>
+        <ReservationForm />
       </div>
     </InnerPage>
   );

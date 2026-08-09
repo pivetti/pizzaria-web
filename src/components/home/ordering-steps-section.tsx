@@ -1,7 +1,24 @@
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { orderingSteps } from "@/data/site";
+
+const orderingSteps = [
+  {
+    number: "01",
+    title: "Consulte",
+    description: "Veja somente os produtos e preços publicados no cardápio da Chefia.",
+  },
+  {
+    number: "02",
+    title: "Escolha",
+    description: "Quando um item tiver tamanhos ou personalizações, selecione as opções disponíveis.",
+  },
+  {
+    number: "03",
+    title: "Continue",
+    description: "Revise o resumo, abra o WhatsApp e aguarde a confirmação da equipe.",
+  },
+] as const;
 
 export function OrderingStepsSection() {
   return (
@@ -11,12 +28,12 @@ export function OrderingStepsSection() {
           <SectionHeading
             id="home-ordering-title"
             eyebrow="Como funciona"
-            title="Seu pedido pronto em três etapas."
-            description="O fluxo rápido que você já conhece, agora integrado à identidade da Chefia."
+            title="Do cardápio ao WhatsApp."
+            description="O site ajuda a organizar a solicitação. O envio e a confirmação acontecem na conversa com a Chefia."
             light
           />
           <div className="lg:pb-1">
-            <Button href="/pedido">Montar meu pedido</Button>
+            <Button href="/cardapio">Consultar cardápio</Button>
           </div>
         </div>
 

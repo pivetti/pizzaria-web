@@ -27,7 +27,7 @@ export function SiteLogo({
             inverted ? "text-primary" : "text-primary-strong",
           )}
         >
-          PIZZARIA &amp; DELIVERY
+          PIZZARIA
         </small>
       </span>
     </Link>
